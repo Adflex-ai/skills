@@ -1,0 +1,16 @@
+name: Checks
+on: [push, pull_request]
+permissions: { contents: read }
+
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install --user --break-system-packages pyyaml
+      - run: python3 scripts/validate.py
+      - name: Install twice into an empty folder
+        run: |
+          for round in first second; do ./setup --host claude --skip-mcp --target-dir "$RUNNER_TEMP/skills"; done
+          test "$(ls "$RUNNER_TEMP"/skills/*/SKILL.md | wc -l)" -eq "$(ls adflex-*/SKILL.md | wc -l)"

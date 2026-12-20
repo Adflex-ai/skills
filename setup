@@ -1,0 +1,114 @@
+#!/usr/bin/env bash
+#
+# Puts the AdFlex skills where your AI agent looks for them, then connects AdFlex.
+# Existing files are never replaced, so running it twice is fine.
+
+set -eu
+
+connector_name=adflex
+connector_url=https://api.adflex.ai/api/mcp
+here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+
+usage() {
+  cat <<'TEXT'
+AdFlex Skills installer
+
+  ./setup                        find the agent on this computer and install
+  ./setup --host cursor          choose it yourself: claude, cursor or codex
+  ./setup --target-dir ~/skills  put the skills in another folder
+  ./setup --skip-mcp             skills only, leave the AdFlex connection alone
+TEXT
+}
+
+say()  { printf '%s\n' "$*"; }
+stop() { printf 'Stopped: %s\n' "$*" >&2; exit 1; }
+
+# Each agent: where it keeps skills.
+skills_home() {
+  case $1 in
+    claude) say "$HOME/.claude/skills" ;;
+    cursor) say "$HOME/.cursor/skills" ;;
+    codex)  say "$HOME/.agents/skills" ;;
+    *) return 1 ;;
+  esac
+}
+
+find_agent() {
+  local name
+  for name in claude cursor codex; do
+    if [ -d "$HOME/.$name" ]; then say "$name"; return; fi
+  done
+  return 1
+}
+
+connect_by_hand() {
+  say "Connect AdFlex yourself: add an HTTP MCP server called \"$connector_name\" with the address $connector_url"
+}
+
+connect_claude() {
+  command -v claude >/dev/null || { connect_by_hand; return; }
+  claude mcp get "$connector_name" >/dev/null 2>&1 ||
+    claude mcp add --transport http --scope user "$connector_name" "$connector_url" >/dev/null 2>&1 ||
+    { connect_by_hand; return; }
+  say "AdFlex is connected to Claude Code. Type /mcp there to sign in."
+}
+
+connect_codex() {
+  command -v codex >/dev/null || { connect_by_hand; return; }
+  codex mcp get "$connector_name" >/dev/null 2>&1 ||
+    codex mcp add "$connector_name" --url "$connector_url" >/dev/null 2>&1 ||
+    { connect_by_hand; return; }
+  say "AdFlex is connected to Codex. Sign in with: codex mcp login $connector_name"
+}
+
+connect_cursor() {
+  local config=$HOME/.cursor/mcp.json
+  if [ ! -e "$config" ]; then
+    mkdir -p "$HOME/.cursor"
+    say "{ \"mcpServers\": { \"$connector_name\": { \"url\": \"$connector_url\" } } }" > "$config"
+  elif ! grep -qF "$connector_url" "$config"; then
+    # The file has other servers in it. Changing someone's JSON blindly is not worth it.
+    connect_by_hand
+    return
+  fi
+  say "AdFlex is in Cursor's MCP list. Open Settings, then MCP, to sign in."
+}
+
+install_skills() {
+  local folder=$1 added=0 kept=0 blocked=0 skill spot
+  mkdir -p "$folder"
+  for skill in "$here"/adflex-*/SKILL.md; do
+    [ -f "$skill" ] || stop "no skills next to this script. Run it inside the downloaded repo."
+    skill=$(dirname "$skill")
+    spot=$folder/$(basename "$skill")
+    if [ "$spot" -ef "$skill" ]; then
+      kept=$((kept + 1))
+    elif [ -e "$spot" ] || [ -L "$spot" ]; then
+      blocked=$((blocked + 1))
+      say "Left alone, something else is already there: $spot"
+    else
+      ln -s "$skill" "$spot"
+      added=$((added + 1))
+    fi
+  done
+  say "Skills in $folder: $added added, $kept already there, $blocked left alone."
+}
+
+agent='' folder='' connect=yes
+while [ "$#" -gt 0 ]; do
+  case $1 in
+    --host=*|--target-dir=*) set -- "${1%%=*}" "${1#*=}" "${@:2}"; continue ;;
+    --host)       agent=${2:?"--host needs claude, cursor or codex"}; shift 2 ;;
+    --target-dir) folder=${2:?"--target-dir needs a folder"}; shift 2 ;;
+    --skip-mcp)   connect=no; shift ;;
+    -h|--help)    usage; exit 0 ;;
+    *)            usage >&2; stop "I don't know the option $1" ;;
+  esac
+done
+
+[ -n "$agent" ] || agent=$(find_agent) || stop "I found no Claude Code, Cursor or Codex here. Use --host to choose one."
+default_folder=$(skills_home "$agent") || stop "--host must be claude, cursor or codex, not $agent"
+
+install_skills "${folder:-$default_folder}"
+[ "$connect" = no ] || "connect_$agent"
+say "Ready. Ask your agent: \"List my AdFlex businesses.\""
