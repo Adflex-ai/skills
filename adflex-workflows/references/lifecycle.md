@@ -10,7 +10,8 @@ No parameters. Returns supported recipes with their `templateId`. Nothing is cre
 ### get_workflow_capabilities
 - `nodeTypes` (optional): up to 20 node type IDs in `group.name` form, for example `video.assemble`.
 - `modelIds` (optional): up to 12 model IDs to get their controls inside nodes.
-- Call it once without filters to get the inventory, then filter with IDs you saw there. Invalid filters return `workflow_capabilities_invalid` and nothing is written.
+- Call it once without filters to get the inventory, then filter with IDs you saw there. One unknown node type or model fails the whole call (`workflow_capabilities_invalid` or `invalid_arguments`), even when the other IDs are right. Nothing is written.
+- Animating a photo is `video.generate` with the image wired to its `start` port. There is no separate image-to-video node.
 
 ### get_workflow_context
 `workflowId`. Reads the current draft, its revision, nodes and inputs. Use it after a timeout instead of saving again.
@@ -26,7 +27,7 @@ No parameters. Returns supported recipes with their `templateId`. Nothing is cre
 - `workflowId` + `revision` to update an existing draft.
 
 ### prepare_workflow_graph (custom)
-- `nodes`: each `{ nodeId, type, label, position: {x, y}, params }`. `position` is required. `params` holds only the native keys listed by `get_workflow_capabilities` (at most 32). No source URLs, owner IDs, prices or approval data in params.
+- `nodes`: each `{ nodeId, type, label, position: {x, y}, params }`. `position` is required. `params` holds only the native keys listed by `get_workflow_capabilities` (at most 32). Common ones are `model`, `prompt`, `qualityTier`, `aspectRatio` and `duration`. No source URLs, owner IDs, prices or approval data in params.
 - An `image.storyboard` node carries its own `storyboardReferences` (1–4), binding reference edges to the frames that use them.
 - `edges`: connect a source node's output port to a target node's input port.
 - `sourceBindings`: bind owned inputs (an AI image, a storyboard frame by `sceneOrder`, a photoshoot image by `imageIndex`, a post image by `imageId`) to the nodes that consume them.
@@ -61,7 +62,8 @@ No parameters. Returns supported recipes with their `templateId`. Nothing is cre
 
 | Code | Meaning | Do this |
 |---|---|---|
-| `workflow_capabilities_invalid` (or a similar invalid-filter error) | Filter with an unknown node or model | Re-read the inventory, use observed IDs |
+| `workflow_capabilities_invalid` or `invalid_arguments` on a lookup | Filter with an unknown node or model | Re-read the inventory, use observed IDs |
+| `workflow_graph_invalid` | A param, port or value the step doesn't accept; nothing was saved | Read `violations`: it names the node and the allowed values. Fix them and save again |
 | `workflow_confirmation_required` | Run without approval of this exact quote | Show the preview and wait for a yes |
 | `workflow_quote_invalid_or_expired` | Quote expired or belongs to another business | Quote again, approve again |
 | `workflow_recovery_unmanaged` | Run can't be recovered this way | Tell the user; offer a new draft |

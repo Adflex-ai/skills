@@ -39,13 +39,13 @@ A Workflow is a saved graph of AdFlex nodes (generation, voice changing, merging
 
 ## Lifecycle
 
-1. **Discover.** `list_workflow_templates` for ready recipes. `get_workflow_capabilities` for the live node types and model controls; filter with `nodeTypes` / `modelIds` you actually observed. Never invent node types, ports or params.
+1. **Discover.** `list_workflow_templates` for ready recipes. `get_workflow_capabilities` for the live node types and model controls. Call it once with no filters first: the answer lists every step and the models it offers. Then filter only with IDs from that answer, because one unknown ID fails the whole call. Never invent node types, ports or params.
 2. **Save a draft** (no generation, no charge):
    - From a template: `prepare_workflow_draft` with `templateId`, `outputNodeIds`, `sourceAsset` and `instruction`.
    - Custom graph: `prepare_workflow_graph` with `nodes`, `edges` and `sourceBindings`, using only param keys from the capabilities. Final results come from wiring nodes into an `output.collect` node; there is no `outputs` argument.
    - Every save and quote takes a stable `operation_id`.
    - To change an existing draft, pass its `workflowId` and current `revision`. Keep its title unless a rename was asked.
-   - **Set the model on every step that makes media.** A step left empty uses its own default, often the newest and most expensive one. Take the pick from `references/best-models.md` and check that the step lists it. A model the user names always wins.
+   - **Set the model on every step that makes media.** A step left empty uses its own default, often the newest and most expensive one. The param is `model`, not `model_id` or `modelId`. Take the pick from `references/best-models.md` and check that the step lists it. MAGI-2 is not offered in Workflows: for a cheaper photo animation use PixVerse V7 at a lower `qualityTier`. A model the user names always wins; if no step offers it, say so and suggest the closest one that is.
 3. **Quote.** `quote_workflow_run` with the `workflowId`. Show the exact saved quote once: steps, outputs and credits.
 4. **Run after approval only.** First `run_workflow` with the `quoteId` shows the approval preview. After the user agrees, repeat `run_workflow` with the `quoteId`, `confirm: true` and the approved `confirm_credits` ceiling.
 5. **Monitor.** Poll `get_workflow_status` with the `runId`. Only completed media outputs are attached. Don't promise a time.

@@ -10,6 +10,20 @@
   "repository": "https://github.com/adflex-ai/skills",
   "license": "MIT",
   "privacyPolicyUrl": "https://adflex.ai/en/privacy",
+  "skills": [
+    "./adflex-generate",
+    "./adflex-ugc-ad",
+    "./adflex-product-campaign",
+    "./adflex-product-photo",
+    "./adflex-talking-ad",
+    "./adflex-carousel",
+    "./adflex-video-remix",
+    "./adflex-video-edit",
+    "./adflex-workflows",
+    "./adflex-documents",
+    "./adflex-brand",
+    "./adflex-social-publish"
+  ],
   "mcpServers": "./.mcp.json",
   "keywords": [
     "adflex",

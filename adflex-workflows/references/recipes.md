@@ -58,7 +58,7 @@ Graph: `input.image` → `image.editor` → `output.collect`. For several versio
 ## Storyboard to clips
 
 1. `image.storyboard` node with storyboard references bound to the product or character.
-2. One image-to-video node per frame, fed by the frame output.
+2. One `video.generate` node per frame, with the frame wired to its `start` port.
 3. `video.assemble`, then audio nodes if available.
 
 ## When not to use a Workflow
