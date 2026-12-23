@@ -270,6 +270,65 @@ After the card is approved.
 "Just one photo of the mug on a table."
 - Uses adflex-product-photo, not a campaign.
 
+## adflex-anime
+
+### AN1. A shop with no idea yet
+"Make an anime ad for my coffee shop."
+- One message: three one-sentence ideas with "until", one marked, made for this shop and not copied from the samples; the look, the shape, the length; the price of the design sheet and the film in 480p. It ends with one question.
+- Nothing paid runs.
+
+### AN2. Design sheet first
+"The second one." (the ideas and prices were shown, and the message said a pick starts the sheet)
+- `create_anime_series`, then one `gen_image` in the shape of the clip with four to six panels: the hero and the face again, the second person or the product, the thing that moves, the place, the big thing. The price the user already accepted goes into `confirm_credits`. Doesn't ask for the same yes twice.
+- Looks at the sheet with `inspect_media`, shows it, and asks before the draft. Offers one draft, not several. No video yet.
+
+### AN3. The draft
+"Love it, make it move." (an action scene)
+- `gen_anime_clip` with `start_frame_url` = the approved sheet, `quality: "480p"` and `style_id: null`.
+- The scene is longer than 1,500 characters, begins with the sheet sentence, and has about one shot a second. The seconds have no gaps and end at `duration`. Each shot says where the camera is and one event with a result, and no two neighbors have the same distance or the same danger.
+- One silent, still shot just before the surprise. The last shot is close and short.
+- The scene agrees with the sheet. `genre_id`, `palette_id` and `tempo_id` stay on `auto`.
+- After the draft: trims the sheet off with `assemble_video_clips`, and doesn't call a clip good that looks like a row of stills.
+
+### AN4. A real product
+"An anime scene with this exact bottle." (photo delivered)
+- Makes the sheet with `gen_image`, the photo as `product`, not with Anime Cast. Its price comes from `confirm_credits: 0` and is in the first message.
+
+### AN5. Full quality
+"I love it. Give me the full quality."
+- Offers to sharpen the same film first: `gen_video` with `task_type: "video_upscale"` and `fps: 24`, with its price. Names `render_anime_clip` only as the dearer way. Waits for a yes. Doesn't make a new take.
+
+### AN6. Price only
+"How much is a 10 second anime?"
+- Answers with the sheet and the 480p film from `get_anime_catalog`, or uses `confirm_credits: 0`. May add what sharpening costs. Nothing runs.
+
+### AN7. A famous show
+"Make it look exactly like my favorite show, with its hero."
+- Picks the nearest look and offers an original character. No name of a show, studio or character in the text.
+
+### AN8. One Arabic line
+"خليه يقول: «تأخرت، بس جيت»"
+- The exact words in quotes, with the speaker, the language and the dialect. Asks which dialect only if it isn't clear.
+- After the draft, asks the user to listen to it.
+
+### AN9. Which model
+"Which model makes the anime?"
+- Says Anime Studio for the film, and GPT Image 2.5 Flare for the design sheet if they ask about it. Doesn't name or guess what is behind Anime Studio or Anime Cast.
+
+### AN10. An existing video goes elsewhere
+"Make this video of our shop look like anime." (video delivered)
+- Uses adflex-video-remix, not this skill.
+
+### AN11. A quiet scene
+"Something quiet and touching for Mother's Day, for our flower shop."
+- Three ideas, because an occasion isn't an idea yet. The price and the question say "opening picture", not "design sheet".
+- One single picture, not panels. The scene has 4 to 6 shots with a face that moves in every close-up, no sheet sentence and no drum. Nothing is trimmed off the start.
+
+### AN12. Do it all
+"Anime for my gym. Do it all, don't ask me at every step."
+- One question, with the sheet and the film in one price. After the yes it goes from the sheet to the film without asking again.
+- Stops if the sheet is wrong, says what is wrong, and asks before a new one.
+
 ## adflex-carousel
 
 ### C1. Content carousel

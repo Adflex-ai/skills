@@ -1,6 +1,6 @@
 # AdFlex Skills
 
-[العربية](./README.ar.md) · ![12 skills](https://img.shields.io/badge/skills-12-blueviolet.svg) ![version 0.2.0](https://img.shields.io/badge/version-0.2.0-green.svg)
+[العربية](./README.ar.md) · ![13 skills](https://img.shields.io/badge/skills-13-blueviolet.svg) ![version 0.2.0](https://img.shields.io/badge/version-0.2.0-green.svg)
 
 Teach your AI agent to do marketing work. Send a product photo, say what you need in Arabic or English, and get back photos, video ads, captions and scheduled posts, made on your own [AdFlex](https://adflex.ai) account.
 
@@ -40,6 +40,7 @@ Just ask for what you need. The agent picks the skill.
 | A video of a person showing your product | "اعمل إعلان فيديو لهالكريم، لهجة سعودية" | [adflex-ugc-ad](./adflex-ugc-ad) |
 | A full launch from one photo: images, video, captions and posts | "I have one photo of our new sauce. Make a small campaign." | [adflex-product-campaign](./adflex-product-campaign) |
 | A presenter or a voice telling your story | "Make a 20 second ad with a Jordanian presenter." | [adflex-talking-ad](./adflex-talking-ad) |
+| A short anime scene with one moment nobody expects | "Make an anime ad for my coffee shop." | [adflex-anime](./adflex-anime) |
 | A set of images people swipe through | "Make 5 slides about our summer menu." | [adflex-carousel](./adflex-carousel) |
 | Better photos of your product | "Put my serum on a marble counter. Keep the label the same." | [adflex-product-photo](./adflex-product-photo) |
 | Any other image, video, voice or music | "Make a calm 30 second song for my café." | [adflex-generate](./adflex-generate) |
@@ -56,7 +57,7 @@ You describe the result and the skill picks the model. Picks come from public ra
 
 ## Safety
 
-- **Credits:** video, AdFlex Genjutsu and Workflows always show a price and wait for your yes. Small actions, such as one image or a voiceover, may run automatically inside a daily allowance on your connection, and the agent tells you what they cost. Price questions never spend credits.
+- **Credits:** video, anime, AdFlex Genjutsu and Workflows always show a price and wait for your yes. Small actions, such as one image or a voiceover, may run automatically inside a daily allowance on your connection, and the agent tells you what they cost. Price questions never spend credits.
 - **Posting:** schedule, publish, reschedule and cancel always show a preview and need your confirmation. Drafts are free and private.
 - **Facts:** product claims come from what you supply or from pages you link; the skills never invent prices, ingredients or results.
 - **People:** no real person's face or voice without their permission, and no fake customer reviews.

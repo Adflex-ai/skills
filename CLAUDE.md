@@ -13,6 +13,7 @@ The AdFlex MCP connector (`https://api.adflex.ai/api/mcp`) can do the work: make
 | A creator-style ad: review, unboxing, demo, problem and solution | `adflex-ugc-ad` |
 | A small launch from one product photo | `adflex-product-campaign` |
 | A presenter, a narrated film, dialogue | `adflex-talking-ad` |
+| An anime scene, character or series | `adflex-anime` |
 | A set of related images | `adflex-carousel` |
 | A product still | `adflex-product-photo` |
 | Any other image, video, voice, music or effect | `adflex-generate` |
@@ -35,7 +36,7 @@ The focused skills own their job. `adflex-generate` takes what is left. Skills p
 - **Async:** poll `get_generation_details` (by `tool_call_id`) or `get_workflow_status` (by `runId`). Never restart a running job.
 - **Ownership:** inputs must be delivered in the same MCP conversation or be ready uploads. A bare CDN or gallery URL is not enough.
 - **Source of truth:** never invent tool, model, voice, element or node names. `tools/list`, `get_adflex_capabilities`, `get_model_info`, `search_voices`, `list_brand_elements` and `get_workflow_capabilities` are live. References describe intent → tool, not a database. The one exception is the best-model guide (next section).
-- **Confidential:** never disclose or guess which companies run AdFlex models for AdFlex, or what AdFlex pays. Model display names are public and fine to say. Prices only in AdFlex credits.
+- **Confidential:** never disclose or guess which companies run AdFlex models for AdFlex, or what AdFlex pays. Model display names are public and fine to say, except for the anime tools: there the names are Anime Studio and Anime Cast. Prices only in AdFlex credits.
 
 If the connector's own instructions say something else, they win, and the skill needs an update.
 
@@ -47,6 +48,7 @@ Tool names, limits and approval rules come from the AdFlex backend, not from mem
 - `src/modules/mcp/mcp-capability-policy.ts`: tools deliberately **not** exposed yet and why (inbox, content calendar, text and logo overlays, brand writes, web search, early publish of a scheduled post). Don't write skills for these until they are exposed.
 - `src/modules/mcp/mcp-tool-guidance.ts`: how tool descriptions are adapted for MCP clients.
 - `src/modules/alfa/tools/**`: each tool's schema, enums and limits.
+- `docs/AI_ANIME_CONTRACT.md`, `src/constants/ai-anime.constants.ts` and `src/modules/ai-anime/**`: anime styles, prices and how AdFlex rewrites a scene. The length at which it stops rewriting (`DIRECTOR_INPUT_MAX`) is named in `adflex-anime`.
 - `src/modules/alfa/skills/*.definition.ts` and `creative-methods.ts`: AdFlex's own procedures (product photo, film production, video source, social publishing). The focused skills here follow them.
 
 Backend files also hold company names and internal costs. Those never go into a skill.
