@@ -83,8 +83,6 @@ def check_frontmatter() -> None:
         for needed in ("Use when", "NOT for"):
             if needed not in flat:
                 err(md, f"description has no '{needed}'")
-        if not re.search(r"[\u0600-\u06FF]", desc):
-            err(md, "description has no Arabic trigger phrase")
         if "allowed-tools" in fm:
             err(md, "allowed-tools gives a public skill permission without asking; remove it")
         lines = read(md).count("\n")
@@ -189,19 +187,13 @@ def check_guide() -> None:
 def check_triggers() -> None:
     path = ROOT / "evals/triggers.json"
     rows = json.loads(read(path))
-    count = {s: {"en": 0, "ar": 0} for s in SKILLS}
     seen = set()
     for r in rows:
         if r["prompt"] in seen:
             err(path, f"repeated prompt: {r['prompt']}")
         seen.add(r["prompt"])
-        if r["skill"] not in count:
+        if r["skill"] not in SKILLS:
             err(path, f"unknown skill {r['skill']}")
-            continue
-        count[r["skill"]][r["lang"]] += 1
-    for s, c in count.items():
-        if c["en"] < 2 or c["ar"] < 2:
-            err(path, f"{s} needs at least 2 English and 2 Arabic prompts, has {c['en']} and {c['ar']}")
 
 
 def check_scripts() -> None:

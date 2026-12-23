@@ -4,7 +4,7 @@ Recipes the AdFlex server recommends for people speaking on camera. For a full a
 
 ## Approval of the line
 
-Show the exact prepared line together with the production summary and the credit quote, in one confirmation. Keep that line unchanged when confirming. A changed line needs the new line and a new quote approved.
+Show the exact prepared line together with the production summary, once. Keep that line unchanged when you make the clip. A changed line has to be approved again.
 
 ## Writing product speech
 
@@ -47,7 +47,7 @@ Omni clips of up to 15 s from text, one opening frame or references (10 s with a
 
 ## Pronunciation and pacing
 
-- Write brand and foreign names in the script's own letters, the way they should sound: AdFlex as «أدفلكس», Claude as «كلود». Add tashkeel to words a model could read two ways, and a romanization hint in the direction ("pronounced ad-fleks").
+- Write brand and foreign names in the script's own letters, the way they should sound. Add vowel marks to words a model could read two ways, and a pronunciation hint in the direction.
 - A name at the very start of a phrase can pick up an extra vowel. Put a word before it when the line allows.
 - Budget about 8 words for a 6 s clip. Give a 4 s line 5 s. A crowded line gets rushed or cut off.
 - Describe the voice once (timbre, age, energy, accent, and what it is not) and paste the same wording into every clip of that speaker. Rewording it changes the voice.
@@ -55,14 +55,12 @@ Omni clips of up to 15 s from text, one opening frame or references (10 s with a
 
 ## When a take is wrong
 
-Fix in the cheapest way that works, and say which you chose:
+Make the smallest fix that works, and say which you chose:
 
-1. **Dead air or a warp at either end:** trim it (adflex-video-edit, free).
+1. **Dead air or a warp at either end:** trim it (adflex-video-edit).
 2. **One word wrong:** drop the phrase if the line survives without it, or regenerate only that line. Never the whole video.
 3. **One beat of a longer scene:** `extract_video_frame` at the second just before it, then `gen_video` image-to-video from that frame. The set, light and speaker match the shots around it.
 4. **Burned-in subtitles:** re-prompt with "no subtitles, no on-screen text".
-
-A retake is a new paid call: new quote, new yes.
 
 ## Accents
 

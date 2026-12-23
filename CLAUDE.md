@@ -4,7 +4,7 @@ For people and agents who change this repo. If you only want to use the skills, 
 
 ## The idea
 
-The AdFlex MCP connector (`https://api.adflex.ai/api/mcp`) can do the work: make, edit and post. The skills add the judgement: what to ask, which model to use, when to show a price, what to check before saying it's done. A skill never calls the AdFlex REST API directly, because the connector is what checks sign-in, ownership, prices and approvals.
+The AdFlex MCP connector (`https://api.adflex.ai/api/mcp`) can do the work: make, edit and post. The skills add the judgement: what to ask, which model to use, what to check before saying it's done. A skill never calls the AdFlex REST API directly, because the connector is what checks sign-in, ownership, prices and approvals.
 
 ## Who does what
 
@@ -18,10 +18,10 @@ The AdFlex MCP connector (`https://api.adflex.ai/api/mcp`) can do the work: make
 | A product still | `adflex-product-photo` |
 | Any other image, video, voice, music or effect | `adflex-generate` |
 | An existing video changed by AI | `adflex-video-remix` |
-| An existing video cut, joined or mixed, for free | `adflex-video-edit` |
-| Several dependent steps under one price | `adflex-workflows` |
+| An existing video cut, joined or mixed | `adflex-video-edit` |
+| Several dependent steps as one job | `adflex-workflows` |
 | A PDF, made or read | `adflex-documents` |
-| A fact, a file or the credit balance from the account | `adflex-brand` |
+| A fact or a file from the account | `adflex-brand` |
 | A post, a schedule or post results | `adflex-social-publish` |
 
 The focused skills own their job. `adflex-generate` takes what is left. Skills pass each other file links and IDs that were already delivered. When a request ends in a post, finish the media first and only then talk about posting.
@@ -30,13 +30,12 @@ The focused skills own their job. `adflex-generate` takes what is left. Skills p
 
 - **Auth:** OAuth through the client's MCP sign-in (`/mcp` in Claude Code). Scopes: `mcp:read`, `mcp:generate`, `mcp:publish`.
 - **Business:** with more than one business, `list_businesses` then pass `business_id`. Never guess.
-- **Credits:** call with a stable `operation_id` and no `confirm_credits` → AUTO run or a quote → show it → repeat with `confirm_credits` after a yes. `confirm_credits: 0` is a price-only check.
 - **Posts:** schedule/publish/reschedule/cancel return a preview → repeat with `confirm: true` after a yes.
-- **Workflows:** `run_workflow` with `quoteId` → preview → repeat with `confirm: true` and `confirm_credits`.
+- **Workflows:** `run_workflow` with `quoteId` → preview → repeat with `confirm: true` and the values it asks for.
 - **Async:** poll `get_generation_details` (by `tool_call_id`) or `get_workflow_status` (by `runId`). Never restart a running job.
 - **Ownership:** inputs must be delivered in the same MCP conversation or be ready uploads. A bare CDN or gallery URL is not enough.
 - **Source of truth:** never invent tool, model, voice, element or node names. `tools/list`, `get_adflex_capabilities`, `get_model_info`, `search_voices`, `list_brand_elements` and `get_workflow_capabilities` are live. References describe intent → tool, not a database. The one exception is the best-model guide (next section).
-- **Confidential:** never disclose or guess which companies run AdFlex models for AdFlex, or what AdFlex pays. Model display names are public and fine to say, except for the anime tools: there the names are Anime Studio and Anime Cast. Prices only in AdFlex credits.
+- **Confidential:** never disclose or guess which companies run AdFlex models for AdFlex, or what AdFlex pays. Model display names are public and fine to say, except for the anime tools: there the names are Anime Studio and Anime Cast.
 
 If the connector's own instructions say something else, they win, and the skill needs an update.
 
@@ -48,7 +47,7 @@ Tool names, limits and approval rules come from the AdFlex backend, not from mem
 - `src/modules/mcp/mcp-capability-policy.ts`: tools deliberately **not** exposed yet and why (inbox, content calendar, text and logo overlays, brand writes, web search, early publish of a scheduled post). Don't write skills for these until they are exposed.
 - `src/modules/mcp/mcp-tool-guidance.ts`: how tool descriptions are adapted for MCP clients.
 - `src/modules/alfa/tools/**`: each tool's schema, enums and limits.
-- `docs/AI_ANIME_CONTRACT.md`, `src/constants/ai-anime.constants.ts` and `src/modules/ai-anime/**`: anime styles, prices and how AdFlex rewrites a scene. The length at which it stops rewriting (`DIRECTOR_INPUT_MAX`) is named in `adflex-anime`.
+- `docs/AI_ANIME_CONTRACT.md`, `src/constants/ai-anime.constants.ts` and `src/modules/ai-anime/**`: anime styles and how AdFlex rewrites a scene. The length at which it stops rewriting (`DIRECTOR_INPUT_MAX`) is named in `adflex-anime`.
 - `src/modules/alfa/skills/*.definition.ts` and `creative-methods.ts`: AdFlex's own procedures (product photo, film production, video source, social publishing). The focused skills here follow them.
 
 Backend files also hold company names and internal costs. Those never go into a skill.
@@ -63,7 +62,7 @@ Backend files also hold company names and internal costs. Those never go into a 
 
 ## How a skill is built
 
-- A person may install only one skill, so each folder must work alone. That is why the connection step and the credit rules repeat, and why a skill can't point to a file outside its folder.
+- A person may install only one skill, so each folder must work alone. That is why the connection step repeats, and why a skill can't point to a file outside its folder.
 - An agent reads all of `SKILL.md` each time, and opens a file in `references/` only when it needs it. Keep decisions in the first and details in the second. Around 300 lines is the limit for `SKILL.md`.
 - Link every reference file from its `SKILL.md`, or no agent will find it.
 - A helper script inside a skill is allowed for local work only: it has `--help`, uses no network, and is named in `SKILL.md`. No skill has one today.

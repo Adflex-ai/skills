@@ -22,7 +22,7 @@ Confirm model IDs and limits with `get_model_info` before using any named here. 
 3. Fill extra length with 2–5 s shots without speech.
 4. Join with `assemble_video_clips`, `audio_mode=preserve`.
 
-If the approved recording must be heard exactly, lay it back over the delivered clip: `mix_audio_to_video`, `source_audio_mode=replace` (free). A generated clip follows the recording; it doesn't copy it.
+If the approved recording must be heard exactly, lay it back over the delivered clip: `mix_audio_to_video`, `source_audio_mode=replace`. A generated clip follows the recording; it doesn't copy it.
 
 Longer than 15 s, or the clip must start on an exact image? See the speech table in `best-models.md`.
 
@@ -32,7 +32,6 @@ For a steady presenter who speaks for up to 2 minutes.
 
 - `gen_video` on HeyGen Avatar 6 (`heygen_avatar_6`), `task_type=image_to_video`: one photo in `reference_images`, one recording in `reference_audios`. The clip runs as long as the recording.
 - Use a clear front photo with the mouth visible. Get the person's permission.
-- Priced per second, so a 60 s recording costs 60 seconds. Show the total before you record more lines.
 
 ## Lip sync on existing video
 
@@ -83,10 +82,10 @@ Give each reference its real role: `identity` or `character` for the speaker, `p
 - Check the delivered clip against the request: the right person, the product present and readable, the line spoken.
 - `inspect_audio` gives the words heard. It mishears brand names; listen as well.
 - `inspect_video` samples frames. It proves neither continuous motion nor lip sync.
-- Report what was delivered and any specific gap. No generic quality disclaimer, and no paid retake without a yes.
+- Report what was delivered and any specific gap. No generic quality disclaimer, and no retake the user didn't ask for.
 
 ## Fixing a take
 
-1. Dead air or a warp at an edge: trim (free).
+1. Dead air or a warp at an edge: trim.
 2. One word wrong: drop the phrase or regenerate that line only.
 3. One beat of a scene: `extract_video_frame` just before it, then image-to-video from that frame.

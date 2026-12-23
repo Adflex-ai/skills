@@ -4,22 +4,22 @@ name: adflex-talking-ad
 description: |
   Make a polished spoken video with AdFlex: a presenter or spokesperson,
   a narrated product film, or a short film with dialogue, with one
-  steady voice and matched lips. Strong on Arabic dialects. Use when:
+  steady voice and matched lips. Strong on Arabic dialects. Use when the
+  user asks, in any language (Arabic too), for things like:
   "spokesperson video", "talking head ad", "presenter for our clinic",
   "narrated product video", "ad with a voiceover", "30 second ad with
-  dialogue", "make her say this line", "فيديو مذيع", "شخص يحكي عن
-  الشركة", "إعلان بتعليق صوتي", "خليها تقول هالجملة". Chain with
-  adflex-brand for facts, adflex-product-photo for the product still,
-  and adflex-video-edit to finish. NOT for: creator-style UGC, reviews
-  or unboxing (use adflex-ugc-ad), new speech or lip sync on a video
-  that already exists (use adflex-video-remix), only an audio file (use
+  dialogue", "make her say this line". Chain with adflex-brand for
+  facts, adflex-product-photo for the product still, and
+  adflex-video-edit to finish. NOT for: creator-style UGC, reviews or
+  unboxing (use adflex-ugc-ad), new speech or lip sync on a video that
+  already exists (use adflex-video-remix), only an audio file (use
   adflex-generate), or silent clips (use adflex-generate).
 argument-hint: "[message or product] [who speaks] [language or dialect] [length]"
 ---
 
 # AdFlex Talking Ad
 
-Speech decides everything in a talking ad: who says what, in which voice, and for how long. Choose the speech method before spending, then build pictures around the measured audio.
+In a talking ad, speech decides everything: who says what, in which voice, and for how long. Get the words and the voice right first, then build the pictures around them.
 
 ## Step 0: Connection
 
@@ -31,63 +31,74 @@ Speech decides everything in a talking ad: who says what, in which voice, and fo
 
 ## 1. Brief
 
-Get these from context first; ask only for what is missing and changes the result, one at a time:
+Take what you can from the chat, the product page and the brand. Ask only for what is missing, one thing at a time:
 
-- **Product facts.** Read the page or PDF (`read_creative_references`, `scan_brand_url`, `read_document`). Never invent use, ingredients, results or prices.
-- **Audience and dialect.** The script alone can't tell Gulf from Egyptian from MSA. If the audience is unclear, ask: "Saudi, Gulf, Levantine, Egyptian, or formal Arabic?"
-- **Speaker.** Ask when it isn't clear: "A person on camera, or only a voice over the pictures?" The person can be a supplied photo, a saved brand element, or a new character.
-- **Style.** A phone-filmed creator ad, a review or an unboxing belongs to adflex-ugc-ad.
-- **Length and format.** Default 9:16.
+- **Facts.** Only what the user or their page says. Never invent a use, an ingredient, a result or a price.
+- **Audience and dialect.** If it isn't clear, ask: "Saudi, Gulf, Levantine, Egyptian, or formal Arabic?"
+- **Speaker.** "A person on camera, or only a voice over the pictures?" The person can be from a photo, a saved character, or new.
+- **Shape and length.** 9:16 unless they ask for another. 15 to 30 seconds suits most ads.
 
-## 2. Script
+An ad that looks filmed on a phone, a review or an unboxing belongs to adflex-ugc-ad.
 
-- Short lines, 8 words or fewer, built only from supplied facts.
-- Order: hook on the strongest fact, name the product, show it in use, the occasion, the price, CTA last. No greeting, no filler.
+## 2. Write the script
+
+- Short lines, 8 words or fewer, the way people really talk.
+- Order: the strongest fact first, the product name, the product in use, the occasion, then one clear action. No greeting, no filler.
+- Count about 0.6 seconds a word, plus two seconds of air. Too long? Cut words, never speed up the voice.
+- Read it aloud. A line you stumble on gets shorter.
+- For each line, write what the person does while saying it.
 - Keep any line the user wrote word for word.
-- Timed beats, not fixed-length clips: each beat has an action, a line and a reaction.
 
-## 3. Choose the speech method
+Show the script and the plan together, once, before you make anything. A changed line needs a new OK.
 
-| Method | Use when | How |
-|---|---|---|
-| **Native dialogue** | One exact line, one clip, no specific voice needed | One `gen_video` that speaks the line |
-| **Supplied speech** | Several lines, or a specific voice | `gen_voiceover` per line, then one `gen_video` per line driven by that audio |
-| **Talking photo** | One photo of a person plus one recording, up to 2 minutes | One `gen_video` on a talking-photo model |
-| **Lip sync on existing video** | The video exists and must now say something else | adflex-video-remix has the steps |
-| **Narration over footage** | No visible speaker | One voice over silent shots, mixed in the edit |
+## 3. Choose how it speaks
 
-Models for each method are in `references/best-models.md`. Check the pick once with `get_model_info`, pass its `model_id`, and show the model, the credits and a cheaper option with the quote. A model the user names always wins.
+| The ad | The way |
+|---|---|
+| One line, one clip, any fitting voice | The person says it inside the clip |
+| Several lines, or one set voice | Record the voice first, then make each clip follow its recording |
+| One photo of a person and one recording | Bring the photo to life with the recording |
+| Nobody on camera | One voice over the pictures |
+| A video that already exists | adflex-video-remix |
 
-Narration mixing never fixes lips. Voice identity guidance never promises exact words or timing. Read `references/speech-methods.md` for each recipe and the model notes.
+Read `references/speech-methods.md` for the steps of each way, and `references/best-models.md` for the model. A model the user names always wins.
 
-## 4. Produce
+## 4. Keep the same speaker
 
-1. **Voice.** `search_voices` with a voice `model_id`, filtered by `language_code`, accent and gender. One model and `voice_id` per speaker for the whole ad. A saved AI Influencer brings its own voice; reuse it unchanged.
-2. **Stills first.** The speaker and the setting, approved before any clip. One shared sheet only when several shots need the same person or product from new angles.
-3. **Measure, then shoot.** Use each line's delivered `durationSeconds` to size its clip (about +1 s).
-4. **Coverage.** Change framing between speaking shots: wide, medium, close, reaction.
-5. **Finish.** `assemble_video_clips` with `audio_mode=preserve`, trimming dead air; then `mix_audio_to_video` for music at about -20 dB with ducking.
+1. **Look for a saved person first** (`list_brand_elements`). A saved AI Influencer brings their own face and voice.
+2. **New speaker? Write a speaker card:** age, face, hair, clothes, one small detail, and the voice (how deep, how fast, the mood, the dialect). Paste it word for word into every picture and clip.
+3. **One approved portrait is the source of every clip.** One picture of the empty room keeps the place the same.
+4. **One voice for the whole ad.** When the mood changes, change the delivery, not the voice.
+5. **Keep them for next time.** Give the user the portrait, the card and the name of the voice. They can save the person in AdFlex as an AI Influencer.
 
-Show the script, the plan and the credit quote together, once. For more than a few dependent clips that should run under one approval, use adflex-workflows.
+**Direct the delivery.** Say how each line sounds in a few plain words: warm, slower, smiling, sure. Mark the one word that matters most. Leave a short silence before the strongest line. Eyes to the camera on the promise, and to the product when it is named.
 
-## Credits and approval
+## 5. Make it
 
-1. Call the paid tool with a stable `operation_id` and **without** `confirm_credits`. Small actions may run automatically within the connection's daily allowance; everything else returns a quote. When something ran automatically, say what it cost.
-2. Show the quote once with what will be made. Wait for a yes.
-3. Repeat the **exact same call** with `confirm_credits` set to the approved amount. A changed prompt, count or quality needs a new quote.
-4. `confirm_credits: 0` is a price-only check. After a timeout, reuse the `operation_id` or poll `get_generation_details`; never start the job again.
-5. Prices only in AdFlex credits. Never disclose or guess which providers run AdFlex models.
+1. **Voice.** Pick one that fits the brand and the dialect. Use the same voice for that person in the whole ad.
+2. **Pictures first.** Show the speaker and the place, and get an OK before any clip.
+3. **Length.** Each clip lasts as long as its line, plus about one second.
+4. **Change the view** between lines: wide, medium, close, a reaction. The same look, clothes and light in all of them.
+5. **Finish.** Cut the silence at both ends, join the clips, and keep music low under the voice.
+
+## 6. Check it
+
+- Are the words right, and easy to hear?
+- Do the lips match the voice?
+- Same face, clothes and voice from start to end?
+- Is the product right each time it is seen?
+- No subtitles or signs that nobody asked for?
+
+You can't judge an accent from the text alone, so ask the user to listen. Fix only what failed, and keep every voice, picture and clip that was already approved.
 
 ## Rules
 
-- **Approved words stay approved.** A changed line needs the new line and a new quote approved.
-- **No paid auditions.** No automatic extra takes, alternates or quality retries. One intended output, then targeted fixes.
-- **Reuse.** An approved voice, still or clip is reused, not regenerated. A change invalidates only the shots it touches.
-- **Listen.** A transcript is evidence of words, not of accent, natural delivery or lip sync. Say what was checked and what wasn't.
-- **Subtitles** are not burned in by these tools. Prompt "no subtitles, no on-screen text" so a model doesn't add broken ones.
-- Reply in the user's language and dialect. Prompts in English; every spoken line verbatim in its own script.
+- **Consent.** A real person's face or voice needs their permission. Never make a public figure say something.
+- No extra versions the user didn't ask for.
+- **If the user also wants it posted, load adflex-social-publish before any posting tool.**
+- Reply in the user's language and dialect, briefly. Never disclose or guess which providers run AdFlex models.
 
 ## References
 
-- `references/best-models.md`: the best model for each job, a cheaper one, and where the pick comes from.
-- `references/speech-methods.md`: the speech methods step by step, voice direction, Arabic pronunciation, shot planning and review.
+- `references/speech-methods.md`: each way step by step, voice direction, Arabic pronunciation and review.
+- `references/best-models.md`: the best model for each job, a second pick, and where the pick comes from.

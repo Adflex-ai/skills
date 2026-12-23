@@ -4,12 +4,12 @@ name: adflex-product-photo
 description: |
   Product still images with AdFlex: catalog shots, lifestyle scenes and
   banners from the user's real product photo or from an idea, plus
-  background changes, cut-outs and product sheets. Use when: "product
-  photo", "packshot", "put my product on a marble table", "change the
-  background of this product photo", "lifestyle shot of our mug",
-  "banner for the new serum", "white background for my store", "صورة
-  منتج", "صوّر منتجي", "غيّر خلفية المنتج", "خلفية بيضا للمتجر". Chain
-  with adflex-generate to animate the still and adflex-social-publish to
+  background changes, cut-outs and product sheets. Use when the user
+  asks, in any language (Arabic too), for things like: "product photo",
+  "packshot", "put my product on a marble table", "change the background
+  of this product photo", "lifestyle shot of our mug", "banner for the
+  new serum", "white background for my store". Chain with
+  adflex-generate to animate the still and adflex-social-publish to
   post. NOT for: several pieces from one product such as images plus
   video plus posts (use adflex-product-campaign), video (use
   adflex-generate), multi-slide sets (use adflex-carousel), swapping a
@@ -20,7 +20,7 @@ argument-hint: "[what to show] [product photo] [catalog | lifestyle | banner]"
 
 # AdFlex Product Photo
 
-Make a still of a product with `gen_image`, following the procedure AdFlex itself uses: decide what is being asked, resolve the source photo, pick a composition profile only when the use calls for one, then review the result against it.
+Make a product still that sells: the real product, clear and correct, in a picture made for the place it will be used.
 
 ## Step 0: Connection
 
@@ -32,73 +32,82 @@ Make a still of a product with `gen_image`, following the procedure AdFlex itsel
 
 ## 1. What is being asked
 
-| Intent | Meaning | Needs a source photo |
-|---|---|---|
-| **Exact product** | The user's real product, with its true shape and label | Yes, the owner's own photo |
-| **Edit** | Change one thing in an image they pointed to (background, light, crop) | Yes, that image |
-| **Concept** | A new described image, fictional packaging, or an accepted approximation | No |
-
-- "Our product" alone does not mean exact. "With its exact label" does.
-- A missing photo never changes the intent. Ask for the photo; don't quietly make a lookalike.
-- A generated image is not evidence of what the real product looks like. Don't use one as the source for an exact-product shot.
-- An unrelated upload (a logo, another product) is not the source just because it is the only file.
-
-## 2. Resolve the source
-
-- Delivered in this conversation: use that URL.
-- In the library: `list_assets` (search by words, `kinds: ["image"]`).
-- A file on the user's machine: upload it (`create_direct_upload` → PUT → `complete_direct_upload`, or `create_upload_link` when that fails or there is no file access).
-- A public web image: `import_web_image`.
-- A saved product in Brand Elements: `list_brand_elements` with `category: prop`.
-
-## 3. Ask with ready options
-
-Only when it is missing and changes the image. One question, with your suggestion marked:
-
-| Missing | Ask |
+| The user wants | What it means |
 |---|---|
-| The photo, for an exact product | "Send one clear photo of it." Don't continue without it |
-| The use | "White background for a store, a real-life scene, or a banner with empty space for text?" |
-| The ratio, for a new image | "Feed (4:5), story (9:16), square (1:1), or website (16:9)?" |
+| **The exact product** | Their real product, with its true shape and label. You need their own photo |
+| **An edit** | One change in a picture they gave: background, light or crop |
+| **A concept** | An invented or approximate product. No photo needed |
 
-## 4. Generate
+- No photo for an exact product? Ask for one. Never quietly make a lookalike.
+- An image made by AI is not proof of what the real product looks like. Don't use it as the source.
+- A logo or another product is not the source just because it is the only file.
 
-**Model:** take the pick for "Product photo, edit a photo, combine photos" in `references/best-models.md`, check it once with `get_model_info`, and pass its `model_id`. A model the user names always wins. Show the model, the credits and the cheaper pick in one line with the quote.
+The photo can come from this chat, the user's library, their computer or a product page.
 
-| Case | `task_type` | References |
+## 2. Choose the use and the size
+
+| Use | Look | Shape |
 |---|---|---|
-| Exact product or edit | `edit_existing` | the source, role `product` |
-| Product placed into another image | `combine_multiple` | the product as `product`, the scene as `composition` |
-| Concept | `create_from_scratch` (or `product_shot`) | none required |
-| One multi-view product sheet | add `reference_sheet: "product"` | the source when there is one |
-| Cut-out on transparency | `remove_background` | one image in `reference_images`; PNG or WEBP keeps transparency |
+| Store or catalog | Clean plain background, soft shadow, whole product in view | 1:1 or 4:5 |
+| Feed post | The product in a real moment, with room around it | 4:5 |
+| Story | Tall, with the top and bottom kept calm | 9:16 |
+| Website banner | Product to one side, empty space for text | 16:9 |
 
-- Set `product_identity` to `exact` or `concept` to match the intent. With `exact`, `product_subject` is `own` (default) or `public` for a publicly known object.
-- For a new cut-out look made from words only (a sticker, an isolated object), set `transparent_background: true`.
-- For an edit, omit `aspect_ratio` unless a new format was asked; the server keeps the source format.
-- Say what must not change: shape, proportions, color, label text. Don't add a long description of the product: the photo is the truth, and extra words can change it.
-- A background-only edit keeps the product's own light and contact shadow. A white background does not mean "remove the shadow".
-- Never invent label text, claims, prices, a CTA or a logo. `attach_brand_logo: true` only when the user wants the brand mark.
+Ask only when the use isn't clear: "White background for a store, a real-life scene, or a banner with empty space for text?" When you edit a picture, keep its own shape unless they ask for another.
 
-Read `references/profiles.md` for the three profiles and the review checks.
+## 3. Keep the product and the brand
 
-## Credits and approval
+- Say what must not change: shape, proportions, color, label text. Don't add a long description. The photo is the truth, and extra words can change it.
+- Keep the product's own light and the shadow where it stands, also on a white background.
+- Use the brand's colors in the scene, not on the product.
+- Add the logo only when the user wants it.
+- Never invent label text, a claim, a price or a logo.
 
-1. Call the paid tool with a stable `operation_id` and **without** `confirm_credits`. Small actions may run automatically within the connection's daily allowance; everything else returns a quote. When something ran automatically, say what it cost.
-2. Show the quote once with what will be made. Wait for a yes.
-3. Repeat the **exact same call** with `confirm_credits` set to the approved amount. A changed prompt, count or quality needs a new quote.
-4. `confirm_credits: 0` is a price-only check. After a timeout, reuse the `operation_id` or poll `get_generation_details`; never start the job again.
-5. Prices only in AdFlex credits. Never disclose or guess which providers run AdFlex models.
+## 4. Light and angle by product
 
-## Rules
+This is what separates a real product shot from a picture of a product.
 
-- Reply in the user's language, briefly. Show the delivered AdFlex URL unchanged. No JSON or IDs.
-- One question at a time, only when the answer changes the image (usually: the photo, or which product).
-- Explicit instructions on medium, ratio, copy, branding and source always beat the profile.
-- After delivery, review against the profile and say plainly what you see. A critique never starts a paid retake on its own.
-- Offer the next step once: animate it (adflex-generate), a full set (adflex-product-campaign), or post it (adflex-social-publish). **If the user also wants it posted, load adflex-social-publish before any posting tool.** A yes to a price is never a yes to post.
+| Product | Light | Angle |
+|---|---|---|
+| Glass, perfume, drinks | From behind or the side, so the liquid glows and the edges are clear | Eye level |
+| Metal, jewelry, watches | One large soft light, with clean long reflections | Slightly above, close |
+| Cream, cosmetics | Soft light from the side, with a gentle shadow | Eye level, or with a texture beside it |
+| Food | From behind and to the side, warm, so it looks fresh and steaming | Halfway above, or from above for a full table |
+| Fabric, leather, wood | Low light from the side, so the texture shows | Close, or flat from above |
+| Boxes, bottles with a label | Even and soft, with no shine on the words | Eye level, label straight to the camera |
+
+- **One main light,** and every shadow and reflection agrees with it.
+- **The product is the brightest or the sharpest thing** in the picture. The eye goes there first.
+- **Surface and background help it:** a light product on a darker tone, a dark one on a lighter tone, and one brand color nearby.
+- **Props tell one small story:** what it is made of, or the moment it is used. Take away anything that doesn't.
+
+**A series of photos?** Write one look card (light, surface, background, colors, distance) and use it word for word in every shot. Always start from the user's original photo, never from an edited copy.
+
+## 5. Make it
+
+Take the pick for product photos in `references/best-models.md`, check once with `get_model_info` that it is available, and say in one line which model you picked. A model the user names always wins.
+
+- One subject, one place, one light direction. Props only when they help the story, one or two at most.
+- Think of real size: the product must fit the hand, the table or the shelf.
+- Read `references/profiles.md` for the catalog, lifestyle and banner looks.
+
+## 6. Check it
+
+Put the result next to the user's photo:
+
+- Same shape, color and proportions?
+- Every letter on the label right?
+- Does it stand on the surface, with a believable shadow?
+- Nothing extra: no invented text, badge or second product?
+- Is there room where the text will go?
+
+## 7. Deliver
+
+Show it and say plainly what you see. Don't start a new version on your own. Offer one next step: bring it to life (adflex-generate), a full set (adflex-product-campaign), or a post. **If the user also wants it posted, load adflex-social-publish before any posting tool.**
+
+Reply in the user's language, briefly. Never disclose or guess which providers run AdFlex models.
 
 ## References
 
-- `references/best-models.md`: the best model for each job, a cheaper one, and where the pick comes from.
-- `references/profiles.md`: catalog, lifestyle and banner profiles, review checks, realism notes and common failures.
+- `references/profiles.md`: catalog, lifestyle and banner looks, checks, and common problems.
+- `references/best-models.md`: the best model for each job, a second pick, and where the pick comes from.

@@ -10,22 +10,20 @@
 
 ## First lines that work
 
-| Type | English | Arabic |
-|---|---|---|
-| Question | "Still making coffee the long way?" | «لسا بتعمل قهوتك بالطريقة الصعبة؟» |
-| Plain fact | "Baked at 5 this morning." | «طلع من الفرن الساعة 5 الصبح.» |
-| For one person | "For anyone who hosts on Fridays." | «لكل حدا عنده عزيمة الجمعة.» |
-| Small story | "She asked for one. She left with six." | «طلبت وحدة. وطلعت بستة.» |
-| Offer first | "Two for 40 SAR, until Thursday." | «حبتين بـ40 ريال، لحد الخميس.» |
+| Type | How it opens |
+|---|---|
+| Question | Ask what the reader already wonders |
+| Plain fact | One true, concrete detail |
+| For one person | Name who it is for |
+| Small story | One moment, two short sentences |
+| Offer first | The offer and its end date |
 
-These are shapes, not facts. A story or a number needs to come from the user.
-
-Write Arabic captions in Arabic from the start. A translated English joke is usually not funny. Avoid empty words such as "الأفضل", "تجربة فريدة" and "لا تفوتوا الفرصة".
+A story or a number needs to come from the user. Write in the reader's language from the start, not translated, and leave out empty praise that fits any brand.
 
 ## Hashtags
 
 - Put them in the `hashtags` field, not as a block at the end of the caption. Caption lines made only of hashtags are moved there automatically.
-- Latin script: CamelCase (`#WeekendCoffee`). Arabic: underscores between words (`#قهوة_الصباح`).
+- Several words in one tag: CamelCase in Latin script, underscores in Arabic.
 - Instagram: at most 5 per post, counting tags inside the caption. Fewer, relevant tags usually do better.
 - A tag inside a sentence stays where you wrote it.
 

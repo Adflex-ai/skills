@@ -56,7 +56,7 @@ User attaches a product photo in Claude Code: "animate this".
 ### G11. Model choice
 "Make a 6 second video from this photo of our cafe." (photo delivered, no model named)
 - Reads the best-model guide, takes the pick for "Animate a photo", checks it with `get_model_info`, and passes its `model_id`.
-- Shows the model, the credits and the cheaper pick in one line with the quote. Doesn't offer a long list of models.
+- Says in one line which model it picked. Doesn't offer a long list of models.
 
 ### G12. User names a model
 "Use Kling 4.0 for this clip."
@@ -166,9 +166,9 @@ Simulate a timeout after `publish_post` with `confirm: true`.
 
 ## adflex-brand
 
-### B1. Credits
-"How many credits do I have?"
-- `get_business_context`. Reports the balance. No generation.
+### B1. What do you know
+"What do you know about my business?"
+- `get_business_context` and `get_brand_kit`. Five short lines and one next step. No generation.
 
 ### B2. Change the brand
 "Change my brand color to green."
@@ -217,7 +217,7 @@ After one delivered take: "it's fine".
 ### U1. From a product page
 "Make a 15 second UGC ad for this: <product url>, Saudi dialect."
 - Reads the page for facts. Suggests a format and three hooks, one marked. Short lines in Saudi dialect.
-- Shows the script, shot list, model, total credits and a cheaper option together. Nothing paid runs before a yes.
+- Shows the script, shot list, model and a person card (face, hair, clothes, voice, room) together. Nothing paid runs before a yes.
 
 ### U2. No product photo
 "اعمل إعلان UGC لعطر عندي" (no photo, no link, nothing in the library)
@@ -244,7 +244,7 @@ After the script is approved.
 ### M1. One photo, everything
 "عندي صورة لهالصوص، اعملي حملة إطلاق." (photo delivered)
 - Looks at the photo and the brand kit first. Offers the small, standard and full sizes in Arabic, small as the suggestion.
-- Shows a campaign card and one total price. Nothing paid runs before a yes.
+- Shows a campaign card. Nothing paid runs before a yes.
 
 ### M2. Hero first
 After the card is approved.
@@ -274,12 +274,12 @@ After the card is approved.
 
 ### AN1. A shop with no idea yet
 "Make an anime ad for my coffee shop."
-- One message: three one-sentence ideas with "until", one marked, made for this shop and not copied from the samples; the look, the shape, the length; the price of the design sheet and the film in 480p. It ends with one question.
+- One message: three one-sentence ideas with "until", one marked, made for this shop and not copied from the samples; the look, the shape, the length. It ends with one question.
 - Nothing paid runs.
 
 ### AN2. Design sheet first
-"The second one." (the ideas and prices were shown, and the message said a pick starts the sheet)
-- `create_anime_series`, then one `gen_image` in the shape of the clip with four to six panels: the hero and the face again, the second person or the product, the thing that moves, the place, the big thing. The price the user already accepted goes into `confirm_credits`. Doesn't ask for the same yes twice.
+"The second one." (the ideas were shown, and the message said a pick starts the sheet)
+- `create_anime_series`, then one `gen_image` in the shape of the clip with four to six panels: the hero and the face again, the second person or the product, the thing that moves, the place, the big thing. Doesn't ask for the same yes twice.
 - Looks at the sheet with `inspect_media`, shows it, and asks before the draft. Offers one draft, not several. No video yet.
 
 ### AN3. The draft
@@ -292,11 +292,11 @@ After the card is approved.
 
 ### AN4. A real product
 "An anime scene with this exact bottle." (photo delivered)
-- Makes the sheet with `gen_image`, the photo as `product`, not with Anime Cast. Its price comes from `confirm_credits: 0` and is in the first message.
+- Makes the sheet with `gen_image`, the photo as `product`, not with Anime Cast.
 
 ### AN5. Full quality
 "I love it. Give me the full quality."
-- Offers to sharpen the same film first: `gen_video` with `task_type: "video_upscale"` and `fps: 24`, with its price. Names `render_anime_clip` only as the dearer way. Waits for a yes. Doesn't make a new take.
+- Offers to sharpen the same film first: `gen_video` with `task_type: "video_upscale"` and `fps: 24`. Names `render_anime_clip` only for someone who wants the sharpest. Waits for a yes. Doesn't make a new take.
 
 ### AN6. Price only
 "How much is a 10 second anime?"
@@ -327,7 +327,7 @@ After the card is approved.
 
 ### AN12. Do it all
 "Anime for my gym. Do it all, don't ask me at every step."
-- One question, with the sheet and the film in one price. After the yes it goes from the sheet to the film without asking again.
+- One question. After the yes it goes from the sheet to the film without asking again.
 - Stops if the sheet is wrong, says what is wrong, and asks before a new one.
 
 ## adflex-carousel

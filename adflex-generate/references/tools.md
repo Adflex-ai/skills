@@ -1,11 +1,11 @@
 # Generation tools
 
-`tools/list` is authoritative. This file lists the parameters that matter and the mistakes that cost credits. Every paid tool follows the quote, then `confirm_credits` flow in `SKILL.md`.
+`tools/list` is authoritative. This file lists the parameters that matter and the common mistakes.
 
 ## gen_image
 
 - Required: `prompt`, `task_type`. Read the `task_type` enum from the schema. Current values: `create_from_scratch`, `photorealistic_quality`, `edit_existing` (keep the photo, change one thing), `combine_multiple` (several images, each with a role), `fast_draft`, `logo_or_graphic`, `character_consistency` (a sheet as reference), `social_post` (a designed post image), `social_media_ad`, `product_shot`, `general`.
-- `reference_sheet`: `character`, `product` or `storyboard` for ONE multi-panel image at one image's price. It gives no separate frames; use `gen_storyboard` for those.
+- `reference_sheet`: `character`, `product` or `storyboard` for ONE multi-panel image. It gives no separate frames; use `gen_storyboard` for those.
 - `reference_roles`: `identity`, `character`, `product`, `brand_mark`, `style`, `composition`, `first_frame`, `last_frame`, `motion`, `audio`.
 - For `edit_existing`, omit `aspect_ratio` unless a format change was asked. `social_post` defaults to 4:5; other tasks to 1:1.
 - `reference_images`: up to the schema limit. Each must be a URL the connection owns or a public URL (see `media-inputs.md`).
@@ -30,13 +30,12 @@ Pitfalls:
 
 - `mode`: `storyboard` (narrative arc), `carousel` (`carousel_layout`: `content` for a marketing swipe with typography, `product` for one subject), `moodboard` (same look, different subjects).
 - `num_images` 1–9, `resolution`, `aspect_ratio`, `reference_images` with `reference_roles` for identity lock, `style`, `attach_brand_logo`.
-- Priced per frame and higher at 2K and 4K, so always quote first.
 - Async. Frames are not available in the same turn. Poll `get_generation_details`, or find the finished frames later with `list_assets`. Don't chain `schedule_post` in the same turn.
 - One multi-panel sheet (character sheet, product sheet) is a single `gen_image`, not a storyboard.
 
 ## edit_storyboard_scene
 
-`storyboard_id`, `scene_order` (1–9), `action` (`edit`, default, needs an `instruction`; or `reroll`, billed at the frame tier). Paid and synchronous. Works only after the storyboard has finished rendering.
+`storyboard_id`, `scene_order` (1–9), `action` (`edit`, default, needs an `instruction`; or `reroll`). Synchronous. Works only after the storyboard has finished rendering.
 
 ## gen_video
 
@@ -55,17 +54,16 @@ Pitfalls:
 - `quality_tier`: defaults low on fast, image-to-video and video-to-video routes. Set `720p` or `1080p` for anything that will be posted, or the tier the user names.
 - `video_edit_mode: true`: change an existing clip in place, on a model that supports it (`task_type: video_to_video`).
 - `on_camera_speech_language`: the language a person on screen speaks, for example `ar-PS`. Leave it out for narration.
-- `draft: true`: cheap 480p preview, only for text-to-video and image-to-video, on a model that supports drafts. Upgrade the same take with `render_video_draft`.
-- `cost_priority: "lowest"` only when the user asks for the cheapest option.
+- `draft: true`: 480p preview, only for text-to-video and image-to-video, on a model that supports drafts. Upgrade the same take with `render_video_draft`.
 
 Pitfalls:
 - Some models burn subtitles into speech clips. Prompt "no subtitles, no on-screen text".
-- Check hands and props frame by frame. Trimming past a warp is free (adflex-video-edit); regenerating is not.
+- Check hands and props frame by frame. Trim past a warp (adflex-video-edit) before you regenerate.
 - An unsupported `aspect_ratio` returns `constraint_violation` with the allowed values. Retry with one of them.
 
 ## render_video_draft
 
-Pass the `tool_call_id` of an approved `gen_video` draft. It renders the same take at 1080p under a new quote. Async.
+Pass the `tool_call_id` of an approved `gen_video` draft. It renders the same take at 1080p. Async.
 
 ## gen_genjutsu
 
@@ -73,8 +71,7 @@ Pass the `tool_call_id` of an approved `gen_video` draft. It renders the same ta
 - `reference_images`: 1–10 owned images (`import_web_image` or the upload tools).
 - `mode`: `recast` for a character, `swap` for objects, products or clothing.
 - `audio_mode`: `source` (default, keeps the clip's sound) or `silent`, only when the user asks for silence.
-- `prompt` (optional direction) and `quality_tier` (optional, billed).
-- Always returns an exact quote and needs an explicit yes, even for small jobs.
+- `prompt` (optional direction) and `quality_tier` (optional).
 - A general style change is `gen_video` on a supported video-to-video model instead.
 
 ## gen_voiceover
@@ -94,17 +91,17 @@ Pass the `tool_call_id` of an approved `gen_video` draft. It renders the same ta
 
 ## gen_sound_effect
 
-`prompt` describing one effect, `duration_seconds`, `loop`, `prompt_influence`. Cheap; make one per effect. Async: it returns a queued record and the audio appears later, so poll `get_generation_details`.
+`prompt` describing one effect, `duration_seconds`, `loop`, `prompt_influence`. Make one per effect. Async: it returns a queued record and the audio appears later, so poll `get_generation_details`.
 
 ## enhance_prompt
 
-`rough_prompt`, `target_use` (required: `image` or `video`), `mood`, `brand_voice`. Free prep. Use the output as the `prompt` of the paid call, and show it to the user only if they asked.
+`rough_prompt`, `target_use` (required: `image` or `video`), `mood`, `brand_voice`. Use the output as the `prompt` of the next call, and show it to the user only if they asked.
 
 ## gen_document
 
 A PDF from supplied content (menu, catalog, price list, one-pager). Needs a stable `operation_id`. The link expires in about seven days and the file is not added to My Assets. No DOCX or PPTX.
 
-## Lookups (free)
+## Lookups
 
 - `get_model_info`: limits, tiers, aspect ratios and audio support of a model.
 - `list_my_generations` / `get_generation_details`: past jobs and their outputs.

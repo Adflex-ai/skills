@@ -2,27 +2,26 @@
 version: 0.2.0
 name: adflex-video-edit
 description: |
-  Free video finishing with AdFlex: import, look inside, cut, join,
-  mute, mix, write down what is said, and grab frames. Load it before
-  any AdFlex import, cut, join, mute, mix or inspect tool, even for one
-  quick edit. Use when: "import this reel", "trim this clip", "cut from
-  0:03 to 0:09", "join these clips", "remove the sound", "add this
-  voiceover to the video", "put this song on it", "grab the last frame",
-  "what happens in this video", "transcribe this video", "what does she
-  say", "the hand looks wrong at the end", "bring back the original
-  sound", "add captions to this video", "قص الفيديو", "ادمج المقاطع",
-  "شيل الصوت", "ركّب الموسيقى عالفيديو", "فرّغ كلام الفيديو". Chain with
-  adflex-generate for missing voice, music or shots, and
-  adflex-social-publish to post. NOT for: new footage (use
-  adflex-generate), AI changes such as swaps, lip sync, style or
-  extension (use adflex-video-remix), multi-step Workflows (use
+  Video finishing with AdFlex: import, look inside, cut, join, mute,
+  mix, write down what is said, and grab frames. Load it before any
+  AdFlex import, cut, join, mute, mix or inspect tool, even for one
+  quick edit. Use when the user asks, in any language (Arabic too), for
+  things like: "import this reel", "trim this clip", "cut from 0:03 to
+  0:09", "join these clips", "remove the sound", "add this voiceover to
+  the video", "put this song on it", "grab the last frame", "what
+  happens in this video", "transcribe this video", "what does she say",
+  "the hand looks wrong at the end", "bring back the original sound",
+  "add captions to this video". Chain with adflex-generate for missing
+  voice, music or shots, and adflex-social-publish to post. NOT for: new
+  footage (use adflex-generate), AI changes such as swaps, lip sync,
+  style or extension (use adflex-video-remix), multi-step Workflows (use
   adflex-workflows), or posting (use adflex-social-publish).
 argument-hint: "[video url or file] [trim | join | mute | mix | frame | inspect | transcribe]"
 ---
 
 # AdFlex Video Edit
 
-Deterministic edits of existing media through the AdFlex MCP tools. These tools cost **zero user credits** and need no quote or extra chat approval. They never generate new shots.
+Finish footage that already exists: cut it, join it, fix its sound, or tell the user what is in it. Nothing new is filmed here.
 
 ## Step 0: Connection
 
@@ -32,46 +31,66 @@ Deterministic edits of existing media through the AdFlex MCP tools. These tools 
 2. On an auth or scope error, ask the user to reconnect AdFlex with `/mcp`.
 3. With more than one business, call `list_businesses` once and pass `business_id` everywhere.
 
-## Rules for every edit
+## 1. Get the footage
 
-1. **One stable `operation_id` per requested edit.** After a timeout, call again with the same `operation_id`, or look up the saved `tool_call_id`. Never import or render the same thing twice.
-2. **Owned sources only.** A source must be media delivered in this MCP conversation (generated, imported, uploaded, or an earlier edit) or a ready file from the business's upload library. An AdFlex gallery or CDN URL on its own is refused. Import or upload it first.
-3. **Reuse saved URLs.** Each edit returns a new URL; feed that into the next step.
-4. Reply in the user's language, briefly, with the final URL. No JSON or tool names in chat.
+- Use the user's file, a clip made in this chat, or a public Reel or YouTube link. TikTok links can't be read, so ask for the file.
+- Use the exact video they linked. Never a similar one.
+- Bring it in once, and use the newest version for each next step.
 
-## Pick the tool
+## 2. Pick the edit
 
-| User wants | Tool | Must set |
-|---|---|---|
-| Bring in a public Reel, YouTube video or direct video | `import_web_video` | `purpose`: `import` to edit, `inspect` to answer a question about it |
-| Bring in a web image as a reference | `import_web_image` | `operation_id` |
-| Trim one clip | `assemble_video_clips` | one `video_urls` item, one `clip_trims` entry, `audio_mode=preserve` (unless silence was asked) |
-| Join several clips | `assemble_video_clips` | `video_urls` in order (1–6), optional `clip_trims` per clip, `audio_mode` **always** (a join without it is silent); `resolution: "1080p"` to avoid the 720p default |
-| Remove the sound | `remove_video_audio` | `video_url` |
-| Add voiceover, music or effects (1–8 tracks) | `mix_audio_to_video` | `source_audio_mode`: `preserve` (keep original under) or `replace` |
-| Put one soundtrack on unchanged | `mux_audio_to_video` | `duration_mode`: `source_audio` or `shortest` |
-| Save a frame as PNG | `extract_video_frame` | `source_url`, `position`: first / last / time (+ `time_seconds`) |
-| Describe what's on screen | `inspect_video` (video) / `inspect_media` (images) | |
-| Write down what is said (transcript), or describe the sound | `inspect_audio` | `scope`: `transcript` for the words, `signal` for levels and silence, `both` for both. Only when the user asks about sound |
+| The user wants | Do |
+|---|---|
+| A shorter clip | Trim it |
+| Several clips as one | Join them in order |
+| No sound | Remove the sound |
+| Voice, music or effects | Mix them in |
+| One soundtrack instead of the old one | Replace the sound |
+| A still from the video | Save a frame |
+| To know what is in it | Look at it, or listen to it |
+| The words written down | Make a transcript |
 
-Read `references/finishing-recipes.md` for the exact parameters and common recipes.
+`references/finishing-recipes.md` has the steps for each one.
 
-## Decision rules
+## 3. Edit well
 
-- **A single trim keeps the canvas** when `aspect_ratio` and `resolution` are omitted. A multi-clip join is re-encoded at 720p and 30 fps unless `resolution: "1080p"` is set. Cutting re-encodes; it isn't lossless.
-- **Mix vs mux.** Mix keeps the whole picture and layers timed tracks with gains in dB (peak-limited, no loudness normalization). Mux copies one soundtrack; `shortest` can cut the picture or the sound, so use it only for an intentional shorter ending.
-- **Already silent** video: `remove_video_audio` returns the original URL with no new file. That's success, not an error.
-- **Missing audio** (narration, music, effects): create it first with `gen_voiceover`, `gen_music` or `gen_sound_effect` in adflex-generate, under their own quotes. Then mix.
-- **Anything that makes new shots** ("our own version of this reel", a missing clip): load adflex-generate first and use its best-model guide. Don't price or pick a video model from this skill.
-- **Shot continuity:** `extract_video_frame` the last frame, then use its `imageUrl` as `gen_video` `source_url` with `task_type=image_to_video`.
-- **Fix before regenerating.** A warp, an extra figure, dead air or a clipped ending is a trim, and trims are free. Offer the trim before a paid retake. Never end a trim inside a spoken word.
-- **Transcripts.** Give clean text in the language that was spoken, and say that names and dialect words need a human check. A translation is your own text: label it as one. To replace the speech, go to adflex-video-remix.
-- **Out of scope here:** burned-in captions, overlays, speed changes, grading and loudness normalization. Say so and offer the alternatives in `references/finishing-recipes.md`; never report an edit that didn't happen.
-- **Import only what's needed.** For a cut or mute of a public Reel: import once with `purpose=import` and edit the saved URL. Don't inspect, transcribe or regenerate it.
-- **Inspection is evidence about what was sampled.** Frames don't prove spoken words, continuous motion or sound. Call `inspect_audio` only when the question is about speech or sound. See `references/inspection.md`.
-- Never substitute a "similar" Reel for the one the user linked.
+- **Cut on meaning.** Start just before the action and end just after it. Never cut inside a spoken word.
+- **Cut dead air** at both ends of every clip. It makes the biggest difference.
+- **Keep the original shape and sound** unless they ask to change them. When you join clips, say clearly that the sound stays, or the result is silent.
+- **Join at full quality,** 1080p, for anything that will be posted.
+- **The voice comes first.** Keep music well under it, about -20 dB, and let it drop while someone speaks. Fade it in and out.
+- **Fix by cutting.** A strange hand, an extra person or a bad ending can often be trimmed away. Offer that before making the shot again.
+
+## 4. Give it rhythm
+
+- **The first two seconds decide.** Open on the strongest moment, not on the introduction.
+- **Cut on movement:** a hand moving, a head turning. The eye follows it and doesn't see the cut.
+- **Change the view at every cut:** wide, close, detail. Two similar shots in a row look like a mistake.
+- **Hold a shot until it is understood, then leave.** One to two seconds for a detail, two to four for a face that speaks.
+- **Let the voice lead the picture.** The next line can start while the last shot is still there.
+- **Cut to the music:** picture changes on the beat, and the film ends on its last hit, not after it.
+- **Silence is a tool.** Half a second without music before the main line makes it stronger.
+- **End on one thing:** the product, the face or the offer. Hold it long enough to read.
+
+## 5. Look and listen honestly
+
+- You see chosen moments, not every frame. Say what you checked.
+- Pictures don't prove what is said. Listen only when the question is about sound.
+- A transcript is in the language that was spoken. Names and dialect words need a human check. Label a translation as a translation.
+
+See `references/inspection.md`.
+
+## 6. What belongs elsewhere
+
+- **New voice, music, effects or shots:** make them first with adflex-generate, then come back.
+- **Swaps, lip sync, another style, a longer or sharper clip:** adflex-video-remix.
+- **Captions on the picture, overlays, speed changes, color grading:** not available here. Say so and offer the closest option. Never report an edit that didn't happen.
+
+## 7. Deliver
+
+Check the start, the cuts, the end and the sound. Then show the final video and offer one next step. **If the user also wants it posted, load adflex-social-publish before any posting tool.** Reply in the user's language, briefly, with no codes or tool names.
 
 ## References
 
-- `references/finishing-recipes.md`: parameters, audio levels and step-by-step recipes.
-- `references/inspection.md`: how to inspect footage and report what you can and can't tell.
+- `references/finishing-recipes.md`: the steps, sound levels and recipes for each edit.
+- `references/inspection.md`: how to look at footage and report what you can and can't tell.

@@ -14,9 +14,9 @@ Look at it with `inspect_media` and write down what you see: shape, color, mater
 
 `gen_image`, `task_type: edit_existing`, the product photo with role `product`, `product_identity: "exact"`, `aspect_ratio: "4:5"`.
 
-> Place the bottle from the reference on a long family dinner table in the evening. Keep the bottle exactly as in the reference: shape, proportions, colors and label text unchanged. Warm lamp light from the left, deep red and cream tones, one torn piece of bread beside it. The bottle is the clear subject, with empty space above it. Headline at the top, exactly: "العشا كان هادي". No other writing except the bottle's own label.
+> Place the bottle from the reference on a long family dinner table in the evening. Keep the bottle exactly as in the reference: shape, proportions, colors and label text unchanged. Warm lamp light from the left, deep red and cream tones, one torn piece of bread beside it. The bottle is the clear subject, with empty space above it. Headline at the top, exactly: "[headline]". No other writing except the bottle's own label.
 
-Make **two** files when the campaign has a video: one clean, without the headline, and one with it. Make the clean one first, approve it, then add the headline with `edit_existing`. Price both.
+Make **two** files when the campaign has a video: one clean, without the headline, and one with it. Make the clean one first, approve it, then add the headline with `edit_existing`.
 
 ## Other sizes
 
@@ -55,5 +55,4 @@ The Workflow step `image.editor` can also extend a frame and leave the original 
 | The story looks cropped | Extend it instead of cropping |
 | The product melts in the video | Less movement, a shorter clip, the product still while the camera moves |
 | The pieces don't look related | Same look block, and pass the hero as a `style` reference |
-| The total is too high | Drop to the Small size, or use the cheaper pick for the second image |
 | No product photo exists | Offer a clearly named concept image. Don't present it as the real product |

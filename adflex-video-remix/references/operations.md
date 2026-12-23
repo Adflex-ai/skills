@@ -13,16 +13,15 @@ Replace a character or a subject in a source video using stills.
 | `mode` | `recast` (a person or character, default) or `swap` (object, product, clothing) |
 | `prompt` | Optional direction for the replacement |
 | `audio_mode` | `source` (default) or `silent` |
-| `quality_tier` | Optional, billed |
+| `quality_tier` | Optional |
 
 - At most 11 owned URLs per call: the source plus 10 references.
-- Always quoted, always approved explicitly.
 - Reuse a saved result; don't start it again. A finishing step waits for the delivered URL.
 
 **References that work**
 - Recast: a clear front view first, then full body and three-quarter views, same wardrobe.
 - Swap: the product alone, well lit, from the angle it appears at in the clip.
-- Drop references that contradict each other. If the stills disagree about the look, prepare one clean reference first (a paid `gen_image`, quoted separately) and check it before the video.
+- Drop references that contradict each other. If the stills disagree about the look, prepare one clean reference first (`gen_image`) and check it before the video.
 
 ## Video edit (gen_video, video_to_video)
 
@@ -40,7 +39,7 @@ For a described change to the clip: color, material, style, setting.
 
 The video exists. The person should say something else, or the same thing in another language. The scene, the face and the moves stay.
 
-1. **Get the words.** For dubbing, read what is said now with `inspect_audio`, `scope: transcript` (free). Translate it into natural spoken language with about the same length, and show the new text. Wait for a yes.
+1. **Get the words.** For dubbing, read what is said now with `inspect_audio`, `scope: transcript`. Translate it into natural spoken language with about the same length, and show the new text. Wait for a yes.
 2. **Get the recording.** `gen_voiceover` with a voice that fits the person, or the user's own audio file. Compare its `durationSeconds` with the video.
 3. **Sync.** `gen_video`, `task_type: video_to_video`, `model_id: sync_3`, `source_url` = the video, `reference_audios` = the one recording, `lip_sync_settings: { "sync_mode": "silence" }`.
 4. **Check** the words with `inspect_audio`, and ask the user to watch the mouth. Nothing here can prove that lips match.
@@ -54,7 +53,7 @@ The video exists. The person should say something else, or the same thing in ano
 - The original sound, including music, is replaced. Offer to add music back with `mix_audio_to_video`.
 - For several lines at set times, use `lip_sync_settings.segments` (each with `start_time`, `end_time` and `audio`) instead of `reference_audios`. Never both.
 - Best source: one person, face toward the camera, nothing covering the mouth.
-- Priced by the second of video. Trim the video first (free) to the part that is needed.
+- Trim the video first to the part that is needed.
 
 ## Performance and motion transfer
 

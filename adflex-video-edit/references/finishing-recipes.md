@@ -1,6 +1,6 @@
 # Finishing recipes
 
-`tools/list` is authoritative for parameter names and limits. All tools below are zero user credits and take a stable `operation_id`.
+`tools/list` is authoritative for parameter names and limits. All tools below take a stable `operation_id`.
 
 ## import_web_video
 
@@ -96,7 +96,7 @@ Starting levels that work:
 
 **Redo one beat so it matches**
 1. `extract_video_frame` with `position=time` at the second just before the beat.
-2. adflex-generate `gen_video`, `task_type=image_to_video`, `source_url` = that frame (quoted and approved).
+2. adflex-generate `gen_video`, `task_type=image_to_video`, `source_url` = that frame.
 3. `assemble_video_clips`: the old clip up to that second, then the new clip.
 
 **Clips for a beat-cut reel**

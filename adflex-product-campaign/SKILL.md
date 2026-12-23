@@ -4,12 +4,11 @@ name: adflex-product-campaign
 description: |
   Turn one product photo into a small ready campaign with AdFlex: a hero
   image, sizes for feed and story, a short video, captions, and posts
-  scheduled after the user approves. One idea, one look, one price shown
-  first. Use when: "make a campaign for this product", "launch our new
-  sauce", "I have one product photo, make everything", "a week of posts
-  for this product", "images, a video and captions for this", "حملة
-  لمنتجي", "اعمل حملة إعلانية", "إطلاق منتج جديد", "محتوى أسبوع
-  لهالمنتج", "صور وفيديو وكابشن لهالمنتج". Also for changes to one: "I
+  scheduled after the user approves. One idea, one look. Use when the
+  user asks, in any language (Arabic too), for things like: "make a
+  campaign for this product", "launch our new sauce", "I have one
+  product photo, make everything", "a week of posts for this product",
+  "images, a video and captions for this". Also for changes to one: "I
   don't like the campaign image". Chain with adflex-brand for facts and
   adflex-social-publish to schedule. NOT for: one product image (use
   adflex-product-photo), one video (use adflex-generate), a
@@ -32,86 +31,87 @@ One product photo goes in. A small campaign comes out that looks like one brand 
 
 ## 1. Brief: at most three short questions
 
-First read what exists, free: the product link (`read_creative_references`), `get_brand_kit`, `get_business_context`, and the library (`list_assets`). Then ask only what is missing, one at a time, with ready options:
+First read what exists: the product page, the brand kit and the library. Then ask only what is missing, one at a time:
 
 | Missing | Ask | If they don't mind |
 |---|---|---|
-| Product photo | "Send one clear photo of the product." | Needed. A link to a product page with a photo is enough |
+| Product photo | "Send one clear photo of the product, or its link." | Needed |
 | Goal | "Launch, an offer, or a reminder that you exist?" | Launch |
-| Size | "Small, standard or full?" (see below) | Small |
+| Size | "Small, standard or full?" | Small |
 
 An offer needs the exact price, dates and terms from the user. Never invent them.
 
-## 2. Offer a size
-
 | Size | What they get |
 |---|---|
-| **Small** | 1 hero image for the feed (4:5), 1 story image (9:16), a caption with a second option |
-| **Standard** | Small, plus 1 short video (9:16, 5–6 s) and 1 more feed image, a caption for each post |
+| **Small** | 1 main image for the feed, 1 story image, a caption with a second option |
+| **Standard** | Small, plus 1 short video and 1 more feed image, a caption for each post |
 | **Full** | Standard, plus a 5-slide carousel and a posting plan for one week |
 
-**Read `references/best-models.md` before the first price.** Pass its pick as `model_id` on every image and video, and use its cheaper pick to fit a budget. Don't try models that aren't in it. Check the price of each piece with `confirm_credits: 0` and show one total, with the model names and one cheaper option. If the user gives a budget, fit the campaign to it and say what you left out.
+## 2. Write one idea
 
-## 3. Write one idea
-
-Before any image, write a short campaign card and get a yes:
+Before any image, write a short campaign card and ask if they like it:
 
 - **Idea:** one sentence a customer would repeat.
 - **Main fact:** the strongest true thing about the product.
 - **Headline:** 6 words or fewer, in the user's language.
-- **Look:** place, light, two or three colors (from the brand kit), one prop at most.
-- **Pieces:** the list, with formats, models and the total credits.
+- **Look:** place, light, two or three colors from the brand, one prop at most.
+- **Pieces:** the list, with their shapes.
 
-If another brand could use the idea by changing the logo, it isn't finished. Read `references/campaign-card.md` for examples and the caption plan.
+If another brand could use the idea by changing the logo, it isn't finished. `references/campaign-card.md` has examples and the caption plan.
+
+## 3. Keep it one campaign
+
+Write a **look card** from the campaign card before the first image: the place, the light and its direction, the two or three colors, the surface, the prop, the letters of the headline. Paste it word for word into every piece.
+
+- **The product always comes from the original photo,** never from a picture made earlier. A copy of a copy drifts.
+- **One hero, many views.** Each piece shows the same moment from another side: the whole scene, a detail, a hand using it, the result.
+- **Same headline style** and the same logo place everywhere.
+- **People:** if someone appears, it is the same person in every piece, in the same clothes.
+- **Save it.** Give the user the look card at the end, so the next campaign can continue this one.
+
+The posts tell a small story in order: make them curious, show it, prove one fact, answer a doubt, remind them.
 
 ## 4. Make the pieces in this order
 
-1. **Hero image first.** `gen_image` from the real product photo, `product_identity: "exact"`. Approve it before anything else. Every other piece comes from it.
-2. **Other sizes.** `gen_image` `edit_existing` from the approved hero with the new `aspect_ratio`: "extend the scene, keep the product, light and headline unchanged". Don't crop a 4:5 into a story.
-3. **Second feed image.** Same look, another view: a detail, or the product in use.
-4. **Video.** `gen_video` `image_to_video` from the approved hero **without text on it**. One camera move, one small action. Text moves badly in video.
-5. **Carousel.** `gen_storyboard` with the product photo as the `product` reference and the hero as `style`.
-6. **Captions.** One per post, each with a different job (see `references/campaign-card.md`).
+Models are in `references/best-models.md`. Read it before the first image.
 
-Models are in `references/best-models.md`. Steps, prompts and fixes are in `references/production.md`.
+1. **Main image,** 4:5, from the real product photo. Get the user's OK before anything else. Every other piece comes from it.
+2. **Story,** 9:16. Extend the main image upward and downward. Don't crop it.
+3. **Second feed image.** The same look, another view: a detail, or the product in use.
+4. **Video,** 9:16, 5 to 6 seconds. Start from the main image **without text on it**. One camera move, one small action.
+5. **Carousel.** The product photo keeps the product right, and the main image sets the look.
+6. **Captions.** One per post, each with a different job.
+
+The steps and fixes for each piece are in `references/production.md`.
 
 ## 5. Check the set, not only each piece
 
 - Is it the same product in every piece: shape, color, label, size?
+- Do the pieces look related side by side?
 - Is every word spelled right? Read Arabic letter by letter.
-- Do the pieces look related when seen side by side?
 - Are the price, the date and the claims exactly what the user gave?
-- Is nothing important near the top or bottom of the story image, where the app puts its buttons?
+- Is nothing important near the top or bottom of the story, where the app puts its buttons?
 
-Use `inspect_media` on the set (free, up to 9 images). Say plainly what is not perfect. Redo only the bad piece, with a new price and a new yes.
+Say plainly what is not perfect. Redo only the bad piece.
 
 ## 6. Deliver and schedule
 
 1. Show the pieces in order, with the caption under each.
 2. Ask once: "Schedule them, or keep them as drafts?"
-3. To schedule: `list_social_accounts`, then `schedule_post` for each post. The first call shows a preview. Show all previews together as one calendar: day, time with timezone, account, piece, caption.
-4. After a clear yes, repeat each call with `confirm: true`. Report each post on its own. Never repeat a confirmed post: check `list_scheduled_posts` first.
+3. To schedule, **load adflex-social-publish before any posting tool.** Show all posts together as one calendar: day, time, account, piece, caption. Post only after a clear yes.
 
-Making the pieces and posting them are **two separate approvals**. A yes to the price is not a yes to post.
-
-## Credits and approval
-
-1. Call the paid tool with a stable `operation_id` and **without** `confirm_credits`. Small actions may run automatically within the connection's daily allowance. Everything else returns a price.
-2. Show the campaign total once, and the price of each step as you reach it. Wait for a yes.
-3. Repeat the **exact same call** with `confirm_credits` set to the approved amount. A changed prompt, count or quality needs a new price.
-4. After a timeout, reuse the `operation_id` or poll `get_generation_details`. Never start the job again.
-5. When something ran automatically, say what it cost. Keep a running total.
+Liking the pieces is **not** a yes to post them. Ask for that separately.
 
 ## Rules
 
-- **Stop after the hero** if the user doesn't like it. Don't build a campaign on a weak image.
-- **"I don't like it" is not a new order.** Ask what is wrong, or offer two or three directions. Make nothing until the user picks one and says yes to its price.
+- **Stop after the main image** if the user doesn't like it. Don't build a campaign on a weak image.
+- **"I don't like it" is not a new order.** Ask what is wrong, or offer two or three directions. Make nothing until the user picks one.
 - **Only true claims**, from the user or the product page.
-- **No ad buying.** This skill makes and posts content. It doesn't open ad accounts or spend an ad budget.
-- Reply in the user's language, briefly. No JSON, IDs or tool names in chat.
+- **No ad buying.** This skill makes and posts content. It doesn't run paid ads.
+- Reply in the user's language, briefly, with no codes or tool names. Never disclose or guess which providers run AdFlex models.
 
 ## References
 
 - `references/campaign-card.md`: campaign cards, headline tests, the caption plan and the posting plan.
-- `references/production.md`: prompts for each piece, keeping the product the same, and fixes.
+- `references/production.md`: how to make each piece, keep the product the same, and fix problems.
 - `references/best-models.md`: which model for which job, with sources.

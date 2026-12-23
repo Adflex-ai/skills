@@ -47,9 +47,9 @@ Winter has smelled hot soup. RANA, 24, orange open-face helmet, short black hair
 7, 5.2-6.2 s: Glued to her back wheel through a narrow alley. Ice races along both walls, overtakes her and pinches the way out to a slit.
 8, 6.2-7 s: Ice splinters fly as she skids to a stop at a small green door.
 9, 7-8 s: Wide, street level. RANA, small at the bottom, ducks over the plain white bowl. The whole wave, taller than the towers, comes down on her, claws open.
-10, 8-10 s: Everything stops dead. Waist-up: TETA in the open door, warm light behind her, one hand already raised by her face, five fingertips pinched together. She eyes the bowl, not the wave, and says: "اِستنّى." Three claw tips hang still at the top edge of the picture. Silence; only her shawl swings.
+10, 8-10 s: Everything stops dead. Waist-up: TETA in the open door, warm light behind her, one hand already raised by her face, five fingertips pinched together. She eyes the bowl, not the wave, and says: "Wait." Three claw tips hang still at the top edge of the picture. Silence; only her shawl swings.
 11, 10-10.8 s: Close. RANA's black gloves hold the bowl; TETA's old fingers lift the lid. Golden steam.
-12, 10.8-12.2 s: Close. TETA tastes one spoon, nods and says: "سُخن."
+12, 10.8-12.2 s: Close. TETA tastes one spoon, nods and says: "Hot."
 13, 12.2-14 s: Close on the steps. A huge ice claw gently lowers a tiny bowl, empty, into the middle of the picture and waits. Behind it TETA keeps eating and RANA, orange helmet crooked, stares. Soft snow.
 Sound: one big drum, a hit on every cut, faster and faster to Shot 9, then nothing. Engine, wind, cracking ice. In Shot 10 only her voice. The click of the lid, a slurp. TETA speaks Palestinian Arabic, dry and calm. No writing.
 ```
@@ -96,7 +96,7 @@ The steam of a cup of tea flies across the sea to fetch a son, until his mother,
 8, 6-6.6 s: From the side. He tears right through the crowd, umbrellas spinning into the air.
 9, 6.6-7.8 s: Side on. He sprints right on the steam itself, over the dark sea, spray bursting at his heels.
 10, 7.8-8.6 s: Behind him up the stone stairway, the steam streaming around him like a comet. His palm slams the blue door open.
-11, 8.6-10.6 s: The camera stops dead. Silence. Waist-up: SALMA at her table faces us and pours tea from a steel teapot into her glass. The red cup stands full beside it. Behind her KARIM fills the doorway, chest heaving, water running off his coat. She never looks back. Only her lips move, to her son, low and dry, "you're late, my boy": "تأخَّرْت يَمَّا." (t'akh-KHART YAM-ma)
+11, 8.6-10.6 s: The camera stops dead. Silence. Waist-up: SALMA at her table faces us and pours tea from a steel teapot into her glass. The red cup stands full beside it. Behind her KARIM fills the doorway, chest heaving, water running off his coat. She never looks back. Only her lips move, to her son, low and dry: "You're late, my boy."
 12, 10.6-11.8 s: Close on the table. She slides the red cup back past her elbow; his wet hand grabs it from behind.
 13, 11.8-14 s: Close on SALMA, facing us, KARIM a blur behind her. One tear falls. The last wisp of steam wipes it off her cheek before he can see. She almost smiles.
 Sound: one oud racing, a hit on every cut, faster to Shot 10, then nothing. Wind, wave, rain, his breath. In Shot 11 only the tea and her voice: Palestinian Arabic, dry. No writing.

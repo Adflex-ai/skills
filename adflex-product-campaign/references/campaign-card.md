@@ -6,7 +6,7 @@ Request: "We're launching a hot sauce. Here is the bottle." The page says: made 
 
 > **Idea:** Dinner was quiet until this arrived.
 > **Main fact:** Smoked peppers, medium heat.
-> **Headline:** «العشا كان هادي»
+> **Headline:** Dinner was quiet
 > **Look:** A long family table in the evening, warm lamp light, deep red and cream. Prop: one torn piece of bread.
 > **Pieces:** hero 4:5, story 9:16, 6-second video, a second image, a caption for each post.
 
@@ -21,7 +21,7 @@ A weak card for the same product: "Experience the taste of perfection." Any sauc
 - Is it 6 words or fewer?
 - Is it true?
 
-Offer three headlines and mark the one you suggest. Arabic headlines are written in Arabic first, not translated from English.
+Offer three headlines and mark the one you suggest. Write the headline in the user's language first, not translated.
 
 ## Ideas by goal
 
@@ -46,7 +46,7 @@ Each caption has its own job. Don't write the same one four times.
 | 7 | Ask | A real question people like to answer |
 
 - The first line must work before the "more" cut.
-- Instagram takes 5 hashtags at most. Arabic tags use underscores: `#صوص_حار`.
+- Instagram takes 5 hashtags at most.
 - One caption per network when the audience is different.
 
 ## A week of posts

@@ -46,8 +46,8 @@ Just ask for what you need. The agent picks the skill.
 | Any other image, video, voice or music | "Make a calm 30 second song for my café." | [adflex-generate](./adflex-generate) |
 | A change inside a video you already have | "Swap the shoe in this video for ours." | [adflex-video-remix](./adflex-video-remix) |
 | A video cut, joined or given new sound, for free | "Cut 0:03 to 0:11 and put my music on it." | [adflex-video-edit](./adflex-video-edit) |
-| A big job with many steps, under one price | "Make the photo, the voice and the video in one go." | [adflex-workflows](./adflex-workflows) |
-| Your logo, colors, files and credit balance | "How many credits do I have?" | [adflex-brand](./adflex-brand) |
+| A big job with many steps | "Make the photo, the voice and the video in one go." | [adflex-workflows](./adflex-workflows) |
+| Your logo, colors, files and saved people | "What do you know about my business?" | [adflex-brand](./adflex-brand) |
 | A price list, menu or flyer as a PDF, for free | "اعمل قائمة أسعار بالعربي جاهزة للطباعة" | [adflex-documents](./adflex-documents) |
 | Captions written and posts scheduled | "Schedule this for Friday at 6pm, Riyadh time." | [adflex-social-publish](./adflex-social-publish) |
 

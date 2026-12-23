@@ -5,8 +5,6 @@
 | No AdFlex tools in the session | Connector not added | Ask the user to add `https://api.adflex.ai/api/mcp` (Claude Code: `claude mcp add --transport http --scope user adflex https://api.adflex.ai/api/mcp`) and sign in with `/mcp` |
 | Auth or scope error | The sign-in expired, or the connection lacks `mcp:generate` / `mcp:publish` | Ask the user to reconnect AdFlex and sign in, granting the needed access |
 | Refused without `business_id` | The connection has no default business | `list_businesses`, ask which one, pass `business_id` |
-| Returns a quote instead of running | Above the AUTO budget or a gated type (video, posts, Workflows) | Show the quote, wait for a yes, repeat the same call with `confirm_credits` |
-| Insufficient credits or spending limit | Balance or connection limit reached | Show the action link the tool returns. Billing belongs to the business owner. After a top-up, check state again; it is not approval to generate |
 | `constraint_violation` with `allowedValues` | Unsupported aspect ratio, tier or duration for the model | Retry once with an allowed value |
 | "Still running" or a timeout | Async job | Poll `get_generation_details` with the `tool_call_id`. Never start the job again |
 | Lost context mid-job | Session restarted | `list_my_generations` to find the job, then `get_generation_details` |
@@ -19,7 +17,7 @@
 | A real logo or badge appears | Model reproduced a known product | Re-prompt for an invented, logo-free brand, or edit the image to remove it |
 | Background from a reference shows up | A second reference leaked its scene | One reference per role; use a still from the right setting or crop the reference |
 | The character looks different between shots | Look described differently each time, or no sheet | Paste one unchanged look block and pass the approved sheet as the identity reference |
-| An extra person or warped hand for a few frames | Fast motion | Trim past it (free) before considering a retake |
+| An extra person or warped hand for a few frames | Fast motion | Trim past it before considering a retake |
 | The picked model is missing or inactive | The catalog changed | Use the next pick in `best-models.md`. If none fits, omit `model_id` and say AdFlex chose |
 | A model refuses a photo of a real person | Some models block recognizable real faces | Don't resend it. Use a model whose live info allows it, or ask for another image |
-| User asks which provider runs a model | Confidential | Say it's not something you can share; talk in AdFlex credits only |
+| User asks which provider runs a model | Confidential | Say it's not something you can share |

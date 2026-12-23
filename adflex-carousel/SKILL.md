@@ -4,22 +4,21 @@ name: adflex-carousel
 description: |
   Sets of 1 to 9 matching images with AdFlex: swipe carousels, product
   sets, storyboards and moodboards. Change one slide at a time, then
-  post the set. Use when: "make a carousel", "5 slides about our new
-  menu", "swipe post", "product set from different angles", "storyboard
-  this ad", "moodboard for the campaign", "change slide 3", "اعمل
-  كاروسيل", "بوست سلايدات", "5 شرائح عن المنيو", "ستوري بورد للإعلان",
-  "عدّل الشريحة الثالثة". Chain with adflex-brand for facts,
-  adflex-social-publish to schedule, and adflex-generate to animate a
-  frame. NOT for: one image (use adflex-generate or
-  adflex-product-photo), one sheet with several views in a single file
-  (adflex-generate), a full campaign with video (use
+  post the set. Use when the user asks, in any language (Arabic too),
+  for things like: "make a carousel", "5 slides about our new menu",
+  "swipe post", "product set from different angles", "storyboard this
+  ad", "moodboard for the campaign", "change slide 3". Chain with
+  adflex-brand for facts, adflex-social-publish to schedule, and
+  adflex-generate to animate a frame. NOT for: one image (use
+  adflex-generate or adflex-product-photo), one sheet with several views
+  in a single file (adflex-generate), a full campaign with video (use
   adflex-product-campaign), PDFs (use adflex-documents), or video.
 argument-hint: "[topic or story] [carousel | storyboard | moodboard] [slides] [ratio]"
 ---
 
 # AdFlex Carousel
 
-`gen_storyboard` makes 1–9 separate, downloadable frames that belong together. `edit_storyboard_scene` changes one of them. Frames render in the background.
+Make a set of images that look like one post from one brand: a swipe carousel, a product set, a storyboard or a moodboard. The tools explain their own settings. This skill is about making the set good.
 
 ## Step 0: Connection
 
@@ -29,53 +28,74 @@ argument-hint: "[topic or story] [carousel | storyboard | moodboard] [slides] [r
 2. On an auth or scope error, ask the user to reconnect AdFlex with `/mcp`.
 3. With more than one business, call `list_businesses` once and pass `business_id` everywhere. Never guess a brand.
 
-## Pick the mode
+## 1. Understand the post
 
-| User wants | `mode` | Notes |
-|---|---|---|
-| A swipe post that makes an argument or teaches something | `carousel`, `carousel_layout: content` | The default for marketing carousels; slides carry typography |
-| One physical product shown several ways | `carousel`, `carousel_layout: product` | Same subject on every slide |
-| A story, an ad's shots, a narrative arc | `storyboard` | The default when unclear |
-| A look and feel: same vibe, different subjects | `moodboard` | No branding |
-| One scene that continues from slide to slide (a swipe panorama) | Not `gen_storyboard` | Its slides are separate pictures, so a path or horizon breaks at each join. Use "One continuous scene" in `references/layouts.md` |
+Know three things before you design: what it is about, who it is for, and what the reader should do at the end. Ask only for what is missing, one short question at a time.
 
-Read `references/layouts.md` for parameters, slide planning and prices.
+- **Facts** come from the user, their website or their files. Never invent a price, a date or a claim.
+- **The kind of set:** teach or persuade (a content carousel), show one product (a product carousel), tell a story (a storyboard), or collect a look (a moodboard).
 
-## Flow
+## 2. Keep the brand
 
-1. **Facts.** Slide copy comes from what the user gave or from a read source (adflex-brand). Never invent prices, dates or claims.
-2. **Plan the slides** in chat when the content matters: one line per slide. Slide 1 is the hook; the last is the CTA. When something is missing, ask one question with ready options:
+Read the brand kit before you design, and use it on every slide:
 
-   | Missing | Ask |
-   |---|---|
-   | What it is about | "Teach something, show one product, or tell a story?" |
-   | Where it goes | "Feed (4:5) or story (9:16)?" |
-   | Slide count | Don't ask. Use 5, or what the content needs |
+- **Colors:** one main color, one accent, one background. The same three on every slide.
+- **Letters:** one style for titles and one for small text.
+- **Tone:** write the way the brand talks.
+- **Logo:** small, in the same corner, on posts that will be published. Leave it off moodboards and drafts.
+- **Product or person:** use the user's real photo, and keep the same shape, label and face on every slide.
 
-3. **Quote.** Call `gen_storyboard` without `confirm_credits`. Every frame is paid, and 2K and 4K cost more. Show the quote and the slide plan once.
-4. **Generate** after a yes. It answers "running": poll `get_generation_details` with the `tool_call_id`, or find the frames later with `list_assets` (`kinds: ["storyboard"]`).
-5. **Review** every frame: text spelled right, same subject, nothing invented.
-6. **Fix one frame** with `edit_storyboard_scene` (paid, quoted). Don't re-run the set for one slide.
-7. **Post** on a later turn, once the frames exist: adflex-social-publish `schedule_post` with each frame URL in `media_urls`, in order. **If the user also wants it posted, load adflex-social-publish before any posting tool.** A yes to a price is never a yes to post.
+No brand kit? Take the colors from the logo or the website, or ask for one main color.
 
-## Credits and approval
+Turn this into a short **look card**: colors, letters, where the title sits, where the logo sits, the kind of pictures, and the light. Use the same card, word for word, for the whole set and for every later fix. That is what makes ten posts look like one brand.
 
-1. Call the paid tool with a stable `operation_id` and **without** `confirm_credits`. Small actions may run automatically within the connection's daily allowance; everything else returns a quote. When something ran automatically, say what it cost.
-2. Show the quote once with what will be made. Wait for a yes.
-3. Repeat the **exact same call** with `confirm_credits` set to the approved amount. A changed prompt, count or quality needs a new quote.
-4. `confirm_credits: 0` is a price-only check. After a timeout, reuse the `operation_id` or poll `get_generation_details`; never start the job again.
-5. Prices only in AdFlex credits. Never disclose or guess which providers run AdFlex models.
+## 3. Choose the size
 
-## Rules
+| Where it goes | Shape |
+|---|---|
+| Instagram or Facebook feed | 4:5, tall. It fills the most screen |
+| Story | 9:16. A feed carousel can't use this shape |
+| Square, when asked | 1:1 |
+| Website or presentation | 16:9 |
 
-- **Don't post in the same turn.** The frames aren't ready when the call returns. Never pass a storyboard record or preview as a frame URL.
-- **There is no model to pick.** AdFlex uses one fixed model for sets.
-- **A frame is addressed by its scene order.** Never assume the first scene.
-- **Brand logo:** `attach_brand_logo: true` for publish-ready carousels and promos; false for moodboards, drafts and internal storyboards.
-- **Ratio:** 4:5 for Instagram and Facebook feed carousels, 9:16 for stories, 1:1 or 16:9 when asked.
-- **Count:** the number the story needs; 5 is a sensible carousel. Don't pad.
-- Reply in the user's language, briefly. Show the frame links in order. No JSON or IDs.
+Every slide has the same shape. Keep words, faces and the logo well inside the edges: the app covers some of them, and the profile grid trims the first slide.
+
+## 4. Plan the slides
+
+Five slides is a good start. Use more only when the content needs it; a set has nine at most.
+
+1. **First slide:** the hook. One strong line, large, that makes people swipe.
+2. **Middle slides:** one idea each. A short title and one line of text.
+3. **Last slide:** one clear action, such as order, visit or message.
+
+**Make people swipe.** The first slide opens a question that only the next one answers: a number, a mistake, a before without its after. Each middle slide gives something and leaves a reason to go on. Let something lead the eye to the side: an arrow, a line, or an object that is cut by the edge.
+
+**Make it easy to read.** One title of 6 words or fewer and one line under it. The title is at least twice as large as the text. Strong contrast, and nothing busy behind the words. A slide is read in two seconds.
+
+**Give the set a rhythm.** The titles stay in the same place, while the pictures change: far, close, a detail, a hand. Show the user the plan, one line per slide, before you make anything.
+
+## 5. Make it
+
+Use `gen_storyboard` for the whole set, so the slides are made together and match. Give it the exact words of each slide and the brand look in one or two sentences. It works in the background, so wait for the finished slides.
+
+One picture that continues from slide to slide is made another way: see `references/layouts.md`.
+
+## 6. Check every slide
+
+- Is every word spelled right? In Arabic, are the letters joined and in the right order?
+- Do all slides look like the same brand: colors, letters, logo place?
+- Is the product or person the same on each one?
+- Can you read it on a phone?
+- Does the first slide make you want to swipe?
+
+One slide is wrong? Fix only that slide with `edit_storyboard_scene`, not the whole set.
+
+## 7. Deliver
+
+Show the slides in order and say plainly what isn't perfect. Offer one next step: a caption, or posting it. **If the user also wants it posted, load adflex-social-publish before any posting tool.** Post only once all slides are finished.
+
+Reply in the user's language, briefly. Never disclose or guess which providers run AdFlex models.
 
 ## References
 
-- `references/layouts.md`: parameters, slide structures, identity locking, editing a frame, posting and troubleshooting.
+- `references/layouts.md`: slide orders for each kind of set, one scene across several slides, and common problems.

@@ -23,7 +23,7 @@
 - Hands, props and faces. In video, look at the frames right after a fast move for an extra person or limb.
 - Burned-in subtitles on speech clips.
 
-Trim or re-crop before paying for a new take.
+Trim or re-crop before you make a new take.
 
 ## Video
 
@@ -50,4 +50,4 @@ Trim or re-crop before paying for a new take.
 
 ## Rough idea from the user
 
-Run `enhance_prompt` (free) and use its output. Don't show the enhanced prompt unless asked.
+Run `enhance_prompt` and use its output. Don't show the enhanced prompt unless asked.

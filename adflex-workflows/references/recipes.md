@@ -30,15 +30,15 @@ Different words, not only a different voice? That is lip sync or dubbing: adflex
 
 `image.editor` does one edit at a time. Read its exact params with `get_workflow_capabilities` (`nodeTypes: ["image.editor"]`).
 
-| User wants | Mode | Cost |
-|---|---|---|
-| Cut to an exact frame | crop | free |
-| Brighter, warmer, straighter | adjust | free |
-| Turn 4:5 into 16:9 without losing anything | expand | paid |
-| A new background | background | paid |
-| The same scene from another angle | camera | paid |
-| Other light | relight | paid |
-| Another art style | restyle | paid |
+| User wants | Mode |
+|---|---|
+| Cut to an exact frame | crop |
+| Brighter, warmer, straighter | adjust |
+| Turn 4:5 into 16:9 without losing anything | expand |
+| A new background | background |
+| The same scene from another angle | camera |
+| Other light | relight |
+| Another art style | restyle |
 
 Graph: `input.image` → `image.editor` → `output.collect`. For several versions of the same subject (angles, expressions), use `image.variations`. For more detail and size, use `image.upscale`.
 
@@ -53,7 +53,7 @@ Graph: `input.image` → `image.editor` → `output.collect`. For several versio
 
 1. `list_workflow_templates`, pick the image-edit template.
 2. `prepare_workflow_draft` with the template, the source image as `sourceAsset` (role `source`, or `product` for a product image), and the instruction.
-3. Quote, approve, run, poll.
+3. Prepare, run, poll.
 
 ## Storyboard to clips
 

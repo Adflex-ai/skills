@@ -17,30 +17,23 @@
 
 Output: one A4 PDF at a temporary AdFlex link, deleted about seven days after creation, not added to My Assets. Whether it shows inline depends on the client.
 
-## Worked example
-
-Request: "Make an Arabic menu PDF for our café: espresso 9, flat white 14, cardamom latte 16; cheesecake 18."
+## Shape of a call
 
 ```json
 {
-  "operation_id": "menu-cafe-v1",
+  "operation_id": "<stable id>",
   "doc_type": "menu",
-  "title": "قائمة المشروبات",
-  "language": "ar",
+  "title": "<title>",
+  "language": "<ar | en>",
   "sections": [
-    { "heading": "القهوة", "items": [
-      { "name": "إسبريسو", "price": "9 SAR" },
-      { "name": "فلات وايت", "price": "14 SAR" },
-      { "name": "لاتيه بالهيل", "price": "16 SAR" }
-    ]},
-    { "heading": "الحلويات", "items": [
-      { "name": "تشيز كيك", "price": "18 SAR" }
+    { "heading": "<section>", "items": [
+      { "name": "<item>", "description": "<one line>", "price": "<price with currency>" }
     ]}
   ]
 }
 ```
 
-The currency came from the business context. If it isn't known, ask; don't guess one.
+Take the currency from the business context. If it isn't known, ask; don't guess one.
 
 ## Shaping each type
 

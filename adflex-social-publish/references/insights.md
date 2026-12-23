@@ -1,6 +1,6 @@
 # Insights
 
-`get_post_insights` returns real provider data for published Facebook and Instagram posts. It's free and read-only.
+`get_post_insights` returns real provider data for published Facebook and Instagram posts. It's read-only.
 
 ## Parameters
 

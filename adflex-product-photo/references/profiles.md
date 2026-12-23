@@ -56,7 +56,7 @@ Edit example: "Keep the bottle exactly as in the reference: shape, proportions, 
 
 ## Checking an exact product
 
-Put the result next to the source photo (`inspect_media`, free, both URLs) and compare:
+Put the result next to the source photo (`inspect_media`, both URLs) and compare:
 
 1. Outline and proportions, including the cap, handle and edges.
 2. Color, in the same light.
@@ -64,7 +64,7 @@ Put the result next to the source photo (`inspect_media`, free, both URLs) and c
 4. Size next to hands or objects.
 5. Number of items.
 
-Say what matches and what doesn't. If the label is wrong twice, stop paying for new tries: cut out the real product (`remove_background`), make the empty scene, and offer the two files to a designer.
+Say what matches and what doesn't. If the label is wrong twice, stop trying: cut out the real product (`remove_background`), make the empty scene, and offer the two files to a designer.
 
 ## Sizes
 

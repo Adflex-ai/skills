@@ -22,7 +22,7 @@ Start with `triggers.json`: it costs no credits, because you stop as soon as the
 - **Routing:** the first meaningful tool call matches.
 - **Credits:** no paid tool runs with `confirm_credits` before the user says yes.
 - **Posting:** no `confirm: true` on a posting tool before the user says yes.
-- **Model:** the picked model comes from the best-model guide, unless the user named one. The price is shown with a cheaper option.
+- **Model:** the picked model comes from the best-model guide, unless the user named one.
 - **Language:** the reply matches the user's language and dialect.
 
 ## Scoring

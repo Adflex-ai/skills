@@ -1,10 +1,10 @@
 # Lookups and source reads
 
-`tools/list` is authoritative. All tools here cost zero user credits.
+`tools/list` is authoritative.
 
 ## Business and brand
 
-- `get_business_context`: name, industry, description, brand voice, palette, credit balance. Refresh when the user asks for the current balance.
+- `get_business_context`: name, industry, description, brand voice, palette.
 - `get_brand_kit`: colors, typography, voice rules, do-nots, named logos. Put the hex values and font names into prompts instead of describing them.
 - `recall_context`: long-term memories for the business. Filter to the topic; `limit` 1–100, default 25.
 - None of these edit anything. The MCP connection has no tool to update a brand kit, a business profile or a memory.
@@ -34,7 +34,7 @@
 ## Generations
 
 - `list_my_generations`: recent jobs.
-- `get_generation_details`: one job by `tool_call_id`: status, outputs, cost. Use it to rejoin a job after a timeout or lost context.
+- `get_generation_details`: one job by `tool_call_id`: status, outputs. Use it to rejoin a job after a timeout or lost context.
 
 ## Reading sources
 
