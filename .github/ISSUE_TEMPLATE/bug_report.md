@@ -6,7 +6,7 @@ labels: bug
 
 ## Skill
 
-<!-- adflex-generate / adflex-ugc-ad / adflex-product-campaign / adflex-product-photo / adflex-talking-ad / adflex-carousel / adflex-video-remix / adflex-video-edit / adflex-workflows / adflex-documents / adflex-brand / adflex-social-publish -->
+<!-- adflex-generate / adflex-ugc-ad / adflex-product-campaign / adflex-product-photo / adflex-talking-ad / adflex-anime / adflex-carousel / adflex-video-remix / adflex-video-edit / adflex-workflows / adflex-documents / adflex-brand / adflex-social-publish -->
 
 ## What you asked
 

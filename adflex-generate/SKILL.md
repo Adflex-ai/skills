@@ -13,10 +13,11 @@ description: |
   "شيل الخلفية". Chain with adflex-video-edit to cut and mix, and
   adflex-social-publish to post. NOT for: product stills
   (adflex-product-photo), creator-style ads (adflex-ugc-ad), presenter
-  or narrated ads (adflex-talking-ad), image sets (adflex-carousel), a
-  full campaign for one product (adflex-product-campaign), changing an
-  existing video (adflex-video-remix), PDFs (adflex-documents), or
-  multi-step Workflows (adflex-workflows).
+  or narrated ads (adflex-talking-ad), anime (adflex-anime), image sets
+  (adflex-carousel), a full campaign for one product
+  (adflex-product-campaign), changing an existing video
+  (adflex-video-remix), PDFs (adflex-documents), or multi-step Workflows
+  (adflex-workflows).
 argument-hint: "[what to make] [photo or video] [model]"
 ---
 
@@ -99,7 +100,7 @@ No answer, or "you choose": take your suggestion, say what you chose, and go on 
 
 Read `references/tools.md` for parameters and pitfalls of each tool.
 
-This is the general maker. When a focused skill is installed and the request matches it, that skill has the fuller procedure: adflex-product-photo (product stills), adflex-product-campaign (a full set for one product), adflex-ugc-ad (creator-style video), adflex-talking-ad (presenter and narrated video), adflex-carousel (image sets), adflex-video-remix (changing an existing video), adflex-documents (PDFs), adflex-brand (lookups and source reads). Without them, the tools above still work from here.
+This is the general maker. When a focused skill is installed and the request matches it, that skill has the fuller procedure: adflex-product-photo (product stills), adflex-product-campaign (a full set for one product), adflex-ugc-ad (creator-style video), adflex-talking-ad (presenter and narrated video), adflex-anime (anime scenes and series), adflex-carousel (image sets), adflex-video-remix (changing an existing video), adflex-documents (PDFs), adflex-brand (lookups and source reads). Without them, the tools above still work from here.
 
 ## Decision rules
 

@@ -9,7 +9,7 @@
     {
       "name": "adflex",
       "source": "./",
-      "description": "UGC ads, product campaigns, product photos, talking ads, carousels, image, video, voiceover and music generation with a sourced best-model guide, video remix (AdFlex Genjutsu swaps, dubbing, motion transfer), zero-credit video finishing, native Workflows, branded PDFs, brand and library lookups, and social publishing and insights via the AdFlex MCP connector.",
+      "description": "UGC ads, product campaigns, product photos, talking ads, anime scenes, carousels, image, video, voiceover and music generation with a sourced best-model guide, video remix (AdFlex Genjutsu swaps, dubbing, motion transfer), zero-credit video finishing, native Workflows, branded PDFs, brand and library lookups, and social publishing and insights via the AdFlex MCP connector.",
       "version": "0.2.0",
       "skills": [
         "./adflex-generate",
@@ -17,6 +17,7 @@
         "./adflex-product-campaign",
         "./adflex-product-photo",
         "./adflex-talking-ad",
+        "./adflex-anime",
         "./adflex-carousel",
         "./adflex-video-remix",
         "./adflex-video-edit",

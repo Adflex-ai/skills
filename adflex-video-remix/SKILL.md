@@ -13,8 +13,8 @@ description: |
   صوت على الشفايف", "كمّل الفيديو". Chain with adflex-video-edit to
   import and trim. NOT for: trims, joins or mixing (use
   adflex-video-edit, free), changing only the voice (use
-  adflex-workflows), or a new video from text or a photo (use
-  adflex-generate).
+  adflex-workflows), a new anime scene (use adflex-anime), or a new
+  video from text or a photo (use adflex-generate).
 argument-hint: "[source video] [what changes] [reference images or speech] [what must stay]"
 ---
 
