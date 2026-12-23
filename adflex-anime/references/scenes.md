@@ -13,7 +13,7 @@ Each one is already moving before "until", and the ending is a joke or a look.
 | **Awakening** | Perfume: a grey crowd rushes past her, until she opens the bottle and every coat turns to petals. Gym: she fights the bar for a finger's width, until the floor comes up with it |
 | **Far too big** | Toys: a paper boat shoots down the gutter in the rain, until the gutter ends and it is a ship at sea. Real estate: an old key drags a man across an empty field, until a house draws itself around the keyhole |
 | **Taste** | Restaurant: the last bite is stolen from plate to plate around the table, until someone eats it and the walls fall away. Bakery: loaves shoot out of the oven like rockets, until one lands in the hands of the man who was late |
-| **Heart** (quiet) | Tea: she sets out two cups every evening, until tonight the steam of the second one bends toward the door. Greeting: the hill is dark, until one lantern breathes in and a thousand answer |
+| **Heart** | Tea: the steam of a second cup flies across the sea to fetch her son, until she tells him, without looking back, that he is late. Greeting: one lantern runs through a dark city waking every window, until it stops at the one that stays dark |
 
 ## A complete scene: winter waits in line
 
@@ -62,3 +62,51 @@ Sound: one big drum, a hit on every cut, faster and faster to Shot 9, then nothi
 - **Two colors.** Orange is hers alone, so she is found in half a second, even when she is tiny.
 - **Eight wild shots, then one that stands still.** The loudest moment stops at a hand and one quiet word.
 - **Two words tell the whole story:** "wait" and "hot". In the first version winter was simply beaten by a burst of light. Everyone has seen that ending. Nobody has seen winter wait in line.
+
+## A complete scene: you're late
+
+Tender. For a café, a tea brand or a holiday greeting. 14 seconds, 9:16, `style_id: null`. What it tells the viewer: someone keeps a cup warm for you.
+
+**Design sheet** (`gen_image`, 9:16)
+
+```
+One design sheet for a hand-drawn TV anime film, tall 9:16. Six clean panels on a near-black background with thin gaps. No numbers, no writing. Every panel is drawn by the same hand: crisp thick-to-thin black ink lines, flat color with one hard-edged shadow, painted backgrounds.
+Top left: KARIM, 30, full figure from the front, standing: short black curls, short black beard, long dark blue wool coat, grey trousers, black shoes.
+Top right: KARIM's face, large, three-quarter view, wet with rain: thick black brows, dark brown eyes, short beard.
+Middle left: SALMA, 68, his mother, waist-up, facing us, face large: silver hair in a low bun with one free strand, deep soft wrinkles, dark brown eyes, sage green knitted cardigan, cream blouse.
+Middle right: a small red enamel cup full of tea on a wooden table, beside it a plain clear tea glass and a plain steel teapot. From the red cup rises one thick, glowing, cream-white ribbon of steam, curved like a living eel.
+Bottom left: the kitchen, empty: a small round wooden table in front, one empty chair, stone walls, a pale blue wooden door in the back wall, straight behind the table, warm lamp light.
+Bottom right: a dark sea at night with one breaking wave taller than a house, and the same glowing ribbon of steam piercing it.
+Red belongs only to the enamel cup. The kitchen is cream, sage green and warm wood; everything outside is cobalt blue and grey, lit by the cream-white steam. The same face for KARIM in both of his panels.
+```
+
+**Scene**
+
+```
+The first frame is a design sheet, not part of the film: hold it for 6 frames, then hard cut to Shot 1 and never show panels again.
+13 shots in 14 seconds, hard cuts. Hand-drawn 2D TV anime, sakuga key animation: poses snap, smear frames, thick-to-thin ink lines, flat color with one hard shadow, painted backgrounds with straight, rigid buildings. Real speed or faster, no slow motion, no posing. Shots 1 to 10 start in the middle of the action and cut at its peak. In Shots 2, 3 and 5 the camera chases the steam from one meter behind.
+The steam of a cup of tea flies across the sea to fetch a son, until his mother, without looking back, tells him he is late. SALMA, 68: silver low bun, sage green cardigan. KARIM, 30, her son: short black curls, short beard, long dark blue wool coat. The STEAM is one thick, glowing, cream-white ribbon, alive like an eel. Red belongs only to KARIM's enamel cup; SALMA drinks from a clear glass. The kitchen is warm amber, the world outside cobalt and grey, and the steam carries the kitchen's light with it.
+1, 0.2-1.2 s: Close. SALMA's old hand sets the full red cup before an empty chair. Its steam shoots up, bends like a fish hook and dives under a pale blue door.
+2, 1.2-2 s: Glued behind the steam, down a stone stairway. Laundry rips off its line.
+3, 2-2.8 s: It bursts up through a flock of swallows, the dark sea opening below.
+4, 2.8-3.6 s: Side on. It flies left and drills through a breaking wave taller than a house.
+5, 3.6-4.4 s: A grey city in the rain, knee height. It whips between hundreds of black umbrellas.
+6, 4.4-5.2 s: Close. It coils around a dark blue sleeve and yanks the whole arm right.
+7, 5.2-6 s: Very close on KARIM, soaked. The steam whips his face; his eyes snap wide.
+8, 6-6.6 s: From the side. He tears right through the crowd, umbrellas spinning into the air.
+9, 6.6-7.8 s: Side on. He sprints right on the steam itself, over the dark sea, spray bursting at his heels.
+10, 7.8-8.6 s: Behind him up the stone stairway, the steam streaming around him like a comet. His palm slams the blue door open.
+11, 8.6-10.6 s: The camera stops dead. Silence. Waist-up: SALMA at her table faces us and pours tea from a steel teapot into her glass. The red cup stands full beside it. Behind her KARIM fills the doorway, chest heaving, water running off his coat. She never looks back. Only her lips move, to her son, low and dry, "you're late, my boy": "تأخَّرْت يَمَّا." (t'akh-KHART YAM-ma)
+12, 10.6-11.8 s: Close on the table. She slides the red cup back past her elbow; his wet hand grabs it from behind.
+13, 11.8-14 s: Close on SALMA, facing us, KARIM a blur behind her. One tear falls. The last wisp of steam wipes it off her cheek before he can see. She almost smiles.
+Sound: one oud racing, a hit on every cut, faster to Shot 10, then nothing. Wind, wave, rain, his breath. In Shot 11 only the tea and her voice: Palestinian Arabic, dry. No writing.
+```
+
+**Why it is built like this**
+
+- **The feeling travels.** The first version was a mother alone at her table: beautiful, and it hardly moved. Now her tea goes out and fetches him.
+- **Shot 1 says who wants what:** a full cup in front of an empty chair.
+- **There and back over the same sea.** The steam flies left, he runs right. His run on the steam is the picture nobody has seen, so it gets the longest shot of the chase.
+- **She hides it, the steam gives her away.** "You're late, my boy" is all he hears. The wiped tear is only for us.
+- **The words come with their meaning, the listener and the stress.** With vowel marks alone the word came out wrong.
+- **The teapot has a name.** Without it she poured her own tea out of his cup.

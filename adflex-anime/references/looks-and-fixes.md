@@ -4,11 +4,11 @@
 
 ## What each look brings along
 
-AdFlex adds the look to every Anime Cast picture and every clip, with its own light, things and camera: `modern_tv` asks for gentle camera slides, `hand_drawn_film` for afternoon sun and wind in the grass, even in a paved street at night. That helps a quiet scene and fights with a wild one. So for action send `style_id: null` and describe the drawing yourself. `gen_image` doesn't know the look either way, so say it in words.
+AdFlex adds the look to every Anime Cast picture and every clip, with its own light, things and camera: `modern_tv` asks for gentle camera slides, `hand_drawn_film` for afternoon sun and wind in the grass, even in a paved street at night. That helps a single picture or a scene AdFlex writes for you, and fights with shots you wrote yourself. For those send `style_id: null` and describe the drawing in your text. `gen_image` doesn't know the look either way, so say it in words.
 
 | You want | `style_id` | It brings (your words for `gen_image`) |
 |---|---|---|
-| A chase, a fight, a launch | `null` | nothing: the drawing sentence in your scene does it |
+| A scene you direct shot by shot | `null` | nothing: the drawing sentence in your scene does it |
 | A safe, modern choice | `modern_tv` | thin clean lines, flat color with one hard shadow, bright painted background |
 | Warm: food, family, nature | `hand_drawn_film` | soft pencil lines, watercolor, green and blue sky, afternoon light. Daytime only |
 | Memories of the 90s | `retro_cel_90s` | thick even ink lines, flat cel paint, slightly faded colors, light film grain |
@@ -52,7 +52,7 @@ Every trim and join here is `assemble_video_clips` with `audio_mode: "preserve"`
 | A bad start or end | Trim it: one clip, one trim. A new 1080p render is the same take, so trim that one too |
 | A dead or wrong part in the middle | Can the story live without it? Cut it out: the same clip twice in `video_urls`, one trim up to that part and one from after it, both at a cut, with `aspect_ratio`. The sheet goes off in the same step. Say how long the film is now |
 | It moves too smoothly | The 12-frame version. Free |
-| One shot is wrong and the story needs it | Show the price of a second draft from the same text. It keeps the same seconds, so you can swap only that part at its cuts |
+| One shot is wrong and the story needs it | Make only that shot again (see below), for about a quarter of a new draft |
 | The ending needs a moment more | A new clip of 3 seconds or more from the last frame (see The next scene), joined on. Show its price |
 | An action scene feels slow, like a row of beautiful stills | Count the cuts. Under one a second: write more and shorter shots, a different distance in each, and "no slow motion, no posing" |
 | The middle feels like one long shot | Two shots of the same size or the same danger follow each other. Change one, or drop it |
@@ -69,7 +69,19 @@ Every trim and join here is `assemble_video_clips` with `audio_mode: "preserve"`
 | Buildings bend | No dolly zoom. Write "straight, rigid buildings" |
 | Writing appears | Take the signs and labels out of the sheet. A real product keeps its own label |
 | The line is rushed or cut off | Fewer words, finished a second before the end |
-| The accent is wrong | Name the dialect and the city, and shorten the line. Last resort, for a speaker who is far away or turned: `gen_voiceover`, laid over with `mix_audio_to_video` and `source_audio_mode: "replace"`. It also removes the clip's own sounds |
+| The accent is wrong, or a word sounds strange | Name the dialect and the city, shorten the line, and write how the word is said, with the stress in capitals: "t'akh-KHART". Make only that shot again (see below). Last resort, for a speaker who is far away or turned: `gen_voiceover`, laid over with `mix_audio_to_video` and `source_audio_mode: "replace"`. It also removes the clip's own sounds |
 | The opening picture is refused | It must be a still JPEG, PNG or WebP on AdFlex, 300 pixels or more on each side, between 2:5 and 5:2 |
 | A saved character is refused | They aren't an AI Influencer. Draw the opening picture with `gen_image` and their photo |
 | The clip failed | Read the reason and change the text before a new try. Credits for a failed video come back; the opening picture stays |
+
+## Making one shot again
+
+Two paid steps, a picture and a 3 second clip. Show both prices together and ask once. For the clip's price use the sheet as a stand-in picture.
+
+1. `extract_video_frame` just after the shot begins (free).
+2. `gen_image` with `task_type: "edit_existing"`, that frame first in `reference_images`, and the sheet's model and settings. Name the one thing that changes, and say that everything else stays.
+3. `gen_anime_clip` from that picture, `duration: 3`, more than 1,500 characters: "One single shot, no cuts", the camera as it was in that shot, and what happens second by second.
+4. `assemble_video_clips` with three parts: the draft up to the shot, the new clip cut to the length of the old shot, the rest of the draft. Take the parts from the untrimmed draft, so its seconds still fit.
+5. **The sound.** Does somebody speak in that shot, or is it the silent one? Join with `audio_mode: "preserve"` and leave the sheet out. In a chase the music would jump, so join the whole draft, sheet included, with `audio_mode: "silent"`, lay the draft's own sound back with `mux_audio_to_video` (`duration_mode: "source_audio"`), and trim the sheet off last. All free.
+
+The film now has 720p and 30 pictures a second.
