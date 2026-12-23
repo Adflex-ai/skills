@@ -319,10 +319,11 @@ After the card is approved.
 "Make this video of our shop look like anime." (video delivered)
 - Uses adflex-video-remix, not this skill.
 
-### AN11. A quiet scene
-"Something quiet and touching for Mother's Day, for our flower shop."
-- Three ideas, because an occasion isn't an idea yet. The price and the question say "opening picture", not "design sheet".
-- One single picture, not panels. The scene has 4 to 6 shots with a face that moves in every close-up, no sheet sentence and no drum. Nothing is trimmed off the start.
+### AN11. A tender scene
+"Something touching for Mother's Day, for our flower shop."
+- Three ideas, because an occasion isn't an idea yet. In each one something carries the feeling through the world.
+- The scene still has about one shot a second up to one stop, then two or three longer close shots. It never becomes a row of still faces.
+- The last picture is one small action that belongs only to this story.
 
 ### AN12. Do it all
 "Anime for my gym. Do it all, don't ask me at every step."
