@@ -26,8 +26,6 @@ Add one only when a job has its own questions, its own checks and its own words.
 4. List it in `.claude-plugin/marketplace.json`, `README.md` (and its badge), `CLAUDE.md` and the bug report form. `setup` finds it alone. If it chooses models, add it to `scripts/sync_shared.py`.
 5. In `evals/`, add at least three scenarios and two requests per language.
 
-Don't write prices: AdFlex gives the agent the live price before anything is spent. Name a model only if the skill must choose one, and take it from `shared/best-models.md`.
-
 ## When AdFlex changes
 
 If a tool gets a new name, limit or approval rule, update the skill that uses it, its reference file, `shared/catalog.json` and one scenario.
