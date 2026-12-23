@@ -9,7 +9,7 @@
 <!-- The request you typed, in English or Arabic, and the credits it used. -->
 
 
-Before you ask for a review:
+Optional checklist. Leave a box empty if it isn't done yet:
 
 - [ ] I ran `python3 scripts/validate.py` and it found no errors
 - [ ] Prices and posts still wait for the user's yes
