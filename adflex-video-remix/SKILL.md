@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: adflex-video-remix
 description: |
   Change a video that already exists with AI in AdFlex: swap a product

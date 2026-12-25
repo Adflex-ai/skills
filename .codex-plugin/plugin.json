@@ -1,6 +1,6 @@
 {
   "name": "adflex",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Image, video, voiceover and music generation, video finishing, Workflows, and social publishing via the AdFlex MCP connector.",
   "author": {
     "name": "AdFlex",

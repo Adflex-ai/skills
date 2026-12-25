@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: adflex-anime
 description: |
   Make anime with AdFlex: a short scene with one real wow moment, an

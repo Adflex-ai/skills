@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: adflex-product-photo
 description: |
   Product still images with AdFlex: catalog shots, lifestyle scenes and

@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: adflex-social-publish
 description: |
   Write captions and post with AdFlex: draft, schedule, publish, move

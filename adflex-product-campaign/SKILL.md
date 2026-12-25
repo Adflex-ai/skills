@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: adflex-product-campaign
 description: |
   Turn one product photo into a small ready campaign with AdFlex: a hero
@@ -55,7 +55,7 @@ Before any image, write a short campaign card and ask if they like it:
 - **Main fact:** the strongest true thing about the product.
 - **Headline:** 6 words or fewer, in the user's language.
 - **Look:** place, light, two or three colors from the brand, one prop at most.
-- **Pieces:** the list, with their shapes.
+- **Pieces:** the list, with their shapes and the total credits for all of them. `confirm_credits: 0` gives a price without charging; for a piece whose picture isn't made yet, use the rate from `get_model_info` and say "about".
 
 If another brand could use the idea by changing the logo, it isn't finished. `references/campaign-card.md` has examples and the caption plan.
 

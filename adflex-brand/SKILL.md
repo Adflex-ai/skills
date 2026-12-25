@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: adflex-brand
 description: |
   Look up what AdFlex knows about the business and read new sources:

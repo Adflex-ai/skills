@@ -1,6 +1,6 @@
 # AdFlex Skills
 
-[العربية](./README.ar.md) · ![13 skills](https://img.shields.io/badge/skills-13-blueviolet.svg) ![version 0.2.0](https://img.shields.io/badge/version-0.2.0-green.svg)
+[العربية](./README.ar.md) · ![13 skills](https://img.shields.io/badge/skills-13-blueviolet.svg) ![version 0.3.0](https://img.shields.io/badge/version-0.3.0-green.svg)
 
 Teach your AI agent to do marketing work. Send a product photo, say what you need in Arabic or English, and get back photos, video ads, captions and scheduled posts, made on your own [AdFlex](https://adflex.ai) account.
 
