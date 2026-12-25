@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: adflex-generate
 description: |
   Make images, videos, voiceovers, music and sound effects with AdFlex,

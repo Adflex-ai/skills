@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: adflex-talking-ad
 description: |
   Make a polished spoken video with AdFlex: a presenter or spokesperson,

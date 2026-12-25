@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: adflex-carousel
 description: |
   Sets of 1 to 9 matching images with AdFlex: swipe carousels, product

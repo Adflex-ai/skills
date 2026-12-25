@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: adflex-product-campaign
 description: |
   Turn one product photo into a small ready campaign with AdFlex: a hero

@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: adflex-workflows
 description: |
   Build, run and fix AdFlex Workflows: saved jobs with several steps

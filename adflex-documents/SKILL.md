@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: adflex-documents
 description: |
   Branded PDF documents with AdFlex: price lists, menus, one-pagers,

@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: adflex-ugc-ad
 description: |
   Make a creator-style (UGC) video ad with AdFlex: a person talking to
