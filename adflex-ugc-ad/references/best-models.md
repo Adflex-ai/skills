@@ -49,11 +49,11 @@ How the picks were made: the top places in two public blind-vote rankings (Arena
 | Job | Start with | Notes |
 |---|---|---|
 | Voiceover | ElevenLabs v4 Turbo `elevenlabs-v4-turbo` | Acted or emotional lines: ElevenLabs v4 `elevenlabs-v4` |
-| The business's own cloned voice (`fish_…`) | Fish Audio S2.1 Pro `fish-audio-s2-1-pro` | The only model that speaks with it |
+| The business's own cloned voice (`fish_…`) | Fish Audio S3 Pro `fish-audio-s3-pro` | Also a dialogue between several of the business's cloned voices. A voice saved with Fish Audio S2.1 Pro `fish-audio-s2-1-pro` still works with it |
 | A person says one line in a new clip | Gemini Omni Flash 1.2 | Put the exact line in the prompt. No separate audio file |
 | A person speaks a recording in a new clip | Wan 3.0 `wan_3_0` | Recording up to 15 s. Works with `reference_images`, not with a first frame |
 | The same, over 15 s or with an exact first frame | Seedance 2.5 `seedance_2_5` | Recording up to 30 s. Refuses recognizable real faces |
-| One photo of a person plus one recording, up to 2 minutes | HeyGen Avatar 6 `heygen_avatar_6` | The clip runs as long as the recording |
+| One photo of a person plus one recording, up to 2 minutes | HeyGen Avatar 6 Turbo `heygen_avatar_6_turbo` | The clip runs as long as the recording. Only when the user asks for the best quality: HeyGen Avatar 6 `heygen_avatar_6`, which costs almost twice as much |
 | New speech on a video that already exists | sync-3 `sync_3` (up to 300 s) | Changes the mouth, keeps the scene |
 | Copy the moves of a video onto a character | Kling 3.0 Pro Motion `kling_video_3_0_pro_motion` | One character image, source 3–30 s |
 

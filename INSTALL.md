@@ -42,7 +42,8 @@ The address is the same everywhere: `https://api.adflex.ai/api/mcp`
 - **Claude Code:** `claude mcp add --transport http --scope user adflex https://api.adflex.ai/api/mcp`, then `/mcp`
 - **Codex:** `codex mcp add adflex --url https://api.adflex.ai/api/mcp`, then `codex mcp login adflex`
 - **Cursor:** add `"adflex": { "url": "https://api.adflex.ai/api/mcp" }` under `mcpServers` in `~/.cursor/mcp.json`, then sign in from Settings, MCP
-- **Claude or ChatGPT in the browser:** add a custom connector with that address
+- **Claude in the browser:** add a custom connector with that address
+- **ChatGPT in the browser:** open [chatgpt.com/plugins](https://chatgpt.com/plugins), choose Add, then "Add custom MCP server". Name it AdFlex, paste the address, tick "I understand and want to continue" and press "Create as a plugin". If Add has no "Add custom MCP server", your ChatGPT plan or workspace doesn't offer it
 
 ## Did it work?
 

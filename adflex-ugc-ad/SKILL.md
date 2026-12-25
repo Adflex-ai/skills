@@ -92,7 +92,7 @@ The product gets the same care: its real photo in every clip, its real size in t
 
 ## 6. Make it
 
-Show the format, script and shot list once. Start when the user likes the script. Models are in `references/best-models.md`, and the steps are in `references/production.md`.
+Show the format, script, shot list and the total credits for the whole ad once. Start when the user says yes. `confirm_credits: 0` gives a price without charging; for a clip whose picture isn't made yet, use the rate from `get_model_info` and say "about". Models are in `references/best-models.md`, and the steps are in `references/production.md`.
 
 1. **First image.** The person holding the **real** product, 9:16. Review it with the user: it decides the face, the room and the label for the whole ad.
 2. **Clips.** One line and one action per clip, starting from that image. Change the view between clips: medium, close on the hands, medium.

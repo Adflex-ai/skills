@@ -96,7 +96,7 @@ The steam of a cup of tea flies across the sea to fetch a son, until his mother,
 8, 6-6.6 s: From the side. He tears right through the crowd, umbrellas spinning into the air.
 9, 6.6-7.8 s: Side on. He sprints right on the steam itself, over the dark sea, spray bursting at his heels.
 10, 7.8-8.6 s: Behind him up the stone stairway, the steam streaming around him like a comet. His palm slams the blue door open.
-11, 8.6-10.6 s: The camera stops dead. Silence. Waist-up: SALMA at her table faces us and pours tea from a steel teapot into her glass. The red cup stands full beside it. Behind her KARIM fills the doorway, chest heaving, water running off his coat. She never looks back. Only her lips move, to her son, low and dry: "You're late, my boy."
+11, 8.6-10.6 s: The camera stops dead. Silence. Waist-up: SALMA at her table faces us and pours tea from a steel teapot into her glass. The red cup stands full beside it. Behind her KARIM fills the doorway, chest heaving, water running off his coat. She never looks back. Only her lips move, to her son, low and dry, "you're late, my boy": "تأخَّرْت يَمَّا." (t'akh-KHART YAM-ma)
 12, 10.6-11.8 s: Close on the table. She slides the red cup back past her elbow; his wet hand grabs it from behind.
 13, 11.8-14 s: Close on SALMA, facing us, KARIM a blur behind her. One tear falls. The last wisp of steam wipes it off her cheek before he can see. She almost smiles.
 Sound: one oud racing, a hit on every cut, faster to Shot 10, then nothing. Wind, wave, rain, his breath. In Shot 11 only the tea and her voice: Palestinian Arabic, dry. No writing.

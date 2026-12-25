@@ -30,7 +30,8 @@ Longer than 15 s, or the clip must start on an exact image? See the speech table
 
 For a steady presenter who speaks for up to 2 minutes.
 
-- `gen_video` on HeyGen Avatar 6 (`heygen_avatar_6`), `task_type=image_to_video`: one photo in `reference_images`, one recording in `reference_audios`. The clip runs as long as the recording.
+- `gen_video` on HeyGen Avatar 6 Turbo (`heygen_avatar_6_turbo`), `task_type=image_to_video`: one photo in `reference_images`, one recording in `reference_audios`. The clip runs as long as the recording.
+- HeyGen Avatar 6 (`heygen_avatar_6`) takes the same inputs and costs almost twice as much. Use it only when the user asks for the best quality.
 - Use a clear front photo with the mouth visible. Get the person's permission.
 
 ## Lip sync on existing video

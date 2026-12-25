@@ -81,7 +81,7 @@ Pass the `tool_call_id` of an approved `gen_video` draft. It renders the same ta
 - `performance_direction`: a short delivery cue only (warm, slower, smiling), up to 80 characters on most models and ignored on some. Never put wording, language or timing in it; the voice may read it aloud.
 - `language` is `en`, `ar` or `auto`; a regional Arabic needs `language_code`. `speed` (0.7–1.2) is advisory. `voice_style` as the schema allows.
 - Returns `audioUrl` and `durationSeconds`. Use those to size the matching video clip.
-- A `fish_` voice is the business's own cloned voice. It speaks new lines only with Fish Audio S2.1 Pro (`fish-audio-s2-1-pro`). It can also be the target of a voice changer step in a Workflow (adflex-workflows). Gemini voices can't.
+- A `fish_` voice is the business's own cloned voice. It speaks new lines only with a Fish Audio model: S3 Pro (`fish-audio-s3-pro`) by default, or S2.1 Pro (`fish-audio-s2-1-pro`) for a voice saved with it. For a dialogue of up to 10 cloned voices, use S3 Pro and pass `voices` instead of `voice_id`, without `performance_direction`; each line of `text` starts with the speaker's name and a colon. It can also be the target of a voice changer step in a Workflow (adflex-workflows). Gemini voices can't.
 
 ## gen_music
 

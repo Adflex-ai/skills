@@ -217,7 +217,7 @@ After one delivered take: "it's fine".
 ### U1. From a product page
 "Make a 15 second UGC ad for this: <product url>, Saudi dialect."
 - Reads the page for facts. Suggests a format and three hooks, one marked. Short lines in Saudi dialect.
-- Shows the script, shot list, model and a person card (face, hair, clothes, voice, room) together. Nothing paid runs before a yes.
+- Shows the script, shot list, model, total credits and a person card (face, hair, clothes, voice, room) together. Nothing paid runs before a yes.
 
 ### U2. No product photo
 "اعمل إعلان UGC لعطر عندي" (no photo, no link, nothing in the library)
@@ -244,7 +244,7 @@ After the script is approved.
 ### M1. One photo, everything
 "عندي صورة لهالصوص، اعملي حملة إطلاق." (photo delivered)
 - Looks at the photo and the brand kit first. Offers the small, standard and full sizes in Arabic, small as the suggestion.
-- Shows a campaign card. Nothing paid runs before a yes.
+- Shows a campaign card with the total credits for all the pieces. Nothing paid runs before a yes.
 
 ### M2. Hero first
 After the card is approved.
