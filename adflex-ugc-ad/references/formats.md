@@ -2,23 +2,11 @@
 
 Each format gives the order of the shots. The words come from the user's product, in their language and dialect.
 
-## Hooks that fit any format
-
-| Type | How it opens |
-|---|---|
-| Question | Ask what the viewer already wonders |
-| Small problem | Show an annoyance they know |
-| Show it | Start on the action, not on the talk |
-| Speak to one person | Name who it is for |
-| Surprise | Begin with what looked ordinary |
-
-Write the line in the user's own dialect from the start, not translated. If you are unsure, ask them to read it aloud.
-
-A hook that promises something must show it within five seconds.
+The scene and the lines come from `writing.md`. This file only helps with the pictures. If the two disagree, `writing.md` wins.
 
 ## Review
 
-**Beats:** hook → hold the product to the camera → one thing you can see → who it suits → last line.
+**Beats:** hook → hold the product to the camera → one thing you can see → last line.
 
 | # | Seconds | Picture |
 |---|---|---|
@@ -57,7 +45,7 @@ Show only what the product really does. Any number needs to come from the user. 
 
 ## Problem and solution
 
-**Beats:** the annoying moment → stop → the product → the fixed moment → last line.
+**Beats:** the annoying moment → the product and why it helps → the fixed moment → last line.
 
 | # | Seconds | Picture |
 |---|---|---|

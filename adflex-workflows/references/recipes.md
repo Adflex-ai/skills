@@ -44,7 +44,7 @@ Graph: `input.image` → `image.editor` → `output.collect`. For several versio
 
 ## Talking product ad
 
-1. Script: dialect lines of 8 words or fewer from supplied facts only (hook, name, product in use, occasion, price, CTA last).
+1. Script: dialect lines of 8 words or fewer from supplied facts only: a moment the viewer knows, the name once with the one fact that answers it, one clear action. The other facts go in the picture or the caption.
 2. One talking clip per line, about 0.6 s per word + 2 s, with a room still (no person) as a reference on every talking shot and a designed first frame per close-up.
 3. Up to two inserts from designed stills, each with a sound effect or a converted voice-over line.
 4. `video.assemble` with `tightenTails`, `audioFades` and `normalizeLoudness`. Clips should total 1.2–1.4× the final length.

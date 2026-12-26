@@ -20,7 +20,7 @@ It also helps to try it for real. Install your copy with `./setup`, ask for some
 
 Add one only when a job has its own questions, its own checks and its own words. Otherwise, improve the closest skill. These steps are a suggested order, and none of them has to be finished before you push:
 
-1. Make the folder `adflex-<name>` with a `SKILL.md`. Copy the top part and the connection step from the skill closest to yours.
+1. Make the folder `adflex-<name>` with a `SKILL.md`. Copy the top part, the locked rules and the "Tools" section from the skill closest to yours, and keep the shape described in [CLAUDE.md](./CLAUDE.md).
 2. Write the description the way people talk. It needs "Use when" with a few real phrases, and "NOT for" with the skill to use instead. The limit is 1,024 characters.
 3. Leave `allowed-tools` out. The user decides what an agent may run.
 4. List it in `.claude-plugin/marketplace.json`, `README.md` (and its badge), `CLAUDE.md` and the bug report form. `setup` finds it alone. If it chooses models, add it to `scripts/sync_shared.py`.

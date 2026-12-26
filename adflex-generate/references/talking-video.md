@@ -10,8 +10,8 @@ Show the exact prepared line together with the production summary, once. Keep th
 
 - Use the product form and method of use the user gave or a verified source states. A serum is applied, not drunk.
 - Subjective marketing is fine. Don't invent facts about use, health, ingredients, dosage or results.
-- Keep any line the user supplied word for word.
-- A talking product ad is script first: short dialect lines of 8 words or fewer, built only from supplied facts. Order: hook on the strongest fact, name and label, product in use, occasion, price, CTA last. No greeting or filler.
+- A line the user gave you to say stays word for word. Facts in their message are not lines: say them the way a customer would.
+- A talking product ad is script first: whole sentences in dialect, 6 to 10 words for a 5-second clip, built only from supplied facts. The person talks to the viewer, like to a friend. Order: a moment the viewer knows, with the thing that goes wrong in it; the product's name once, in use, with the one fact that answers it; how they will use it, or one clear action. Someone who hears only the lines knows what it is and why they would want it. The other facts, the price too, go in the picture or the caption unless the user wants them spoken. No greeting or filler.
 
 ## Case 1: one exact Arabic line, one clip, no specific voice
 
