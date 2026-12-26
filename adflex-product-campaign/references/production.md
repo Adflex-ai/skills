@@ -2,6 +2,8 @@
 
 Check limits with `get_model_info` before using a model. If the connector says something different, the connector is right.
 
+Words in [brackets] are for you to fill. **Never carry a thing, a scene or a word from an example into the user's campaign:** what the picture shows comes from the approved plan.
+
 ## Get the product photo in
 
 - A file on the user's machine: `create_direct_upload`, PUT the bytes, `complete_direct_upload`. If that fails, `create_upload_link`.
@@ -14,9 +16,9 @@ Look at it with `inspect_media` and write down what you see: shape, color, mater
 
 `gen_image`, `task_type: edit_existing`, the product photo with role `product`, `product_identity: "exact"`, `aspect_ratio: "4:5"`.
 
-> Place the bottle from the reference on a long family dinner table in the evening. Keep the bottle exactly as in the reference: shape, proportions, colors and label text unchanged. Warm lamp light from the left, deep red and cream tones, one torn piece of bread beside it. The bottle is the clear subject, with empty space above it. Headline at the top, exactly: "[headline]". No other writing except the bottle's own label.
+> Place the [product] from the reference [on the surface, in the place of the look card]. Keep the [product] exactly as in the reference: shape, proportions, colors and label text unchanged. [Light and its direction, the two or three colors, the one prop, from the look card.] The [product] is the clear subject, with empty space above it. Headline at the top, exactly: "[headline]". No other writing except the [product]'s own label.
 
-Make **two** files when the campaign has a video: one clean, without the headline, and one with it. Make the clean one first, approve it, then add the headline with `edit_existing`.
+Make **two** files when the campaign has a video: one clean, without the headline, and one with it. Make the clean one first and get the user's yes, then add the headline with `edit_existing`. Count both in the total of the plan.
 
 ## Other sizes
 
@@ -30,7 +32,7 @@ The Workflow step `image.editor` can also extend a frame and leave the original 
 
 `gen_video`, `task_type: image_to_video`, `source_url` = the clean hero or story image.
 
-> Slow push-in toward the bottle as steam rises behind it. A hand enters from the right, takes the bottle and lifts it. The label stays facing the camera. No text, no subtitles.
+> [The one camera move from the plan] toward the [product]. [The one action from the plan.] The label stays facing the camera. No text, no subtitles.
 
 - 5 or 6 seconds, one move, one action.
 - The video takes its shape from the first image on most models. Use the 9:16 image for a reel.

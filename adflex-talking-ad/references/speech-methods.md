@@ -57,6 +57,18 @@ When natural speech is generated per clip and the voice must match, use a Workfl
 ## Arabic
 
 - Decide the dialect from the audience, not from the script.
+- Check every word before you show the script. For another dialect, do the same with its own words:
+
+| Meaning | Palestinian, Jordanian | Not Egyptian | Not Gulf |
+|---|---|---|---|
+| look | اتطلّع، بتطلّع، شوف | بُصّ، بتبص | طالع |
+| keep doing | بضل، بتضل | بيفضل، بتفضل | يظل، يقعد |
+| now | هلأ | دلوقتي | الحين |
+| I want | بدي | عايز | أبغى، أبي |
+| what | شو | إيه | وش، شنو |
+| like this | هيك | كده | كذا |
+
+- Written words give a line away too: «انظر», «هذا», «مناسب لـ», «عند الاستلام».
 - Cast a matching accent: `search_voices` accent `kuwaiti` for a Kuwaiti audience, otherwise `gulf`; `saudi` is separate; search Levantine for Levantine.
 - Write brand names the way they should sound, inside a full sentence. A name at the very start of a phrase can come out wrong.
 - Add tashkeel only to words a model could read two ways. Don't diacritize everything, and don't insert IPA or SSML.
