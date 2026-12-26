@@ -62,8 +62,12 @@ Backend files also hold company names and internal costs. Those never go into a 
 
 ## How a skill is built
 
-- A person may install only one skill, so each folder must work alone. That is why the connection step repeats, and why a skill can't point to a file outside its folder.
+- A person may install only one skill, so each folder must work alone. That is why the locked rules and the "Tools" section repeat, and why a skill can't point to a file outside its folder.
 - An agent reads all of `SKILL.md` each time, and opens a file in `references/` only when it needs it. Keep decisions in the first and details in the second. Around 300 lines is the limit for `SKILL.md`.
+- **Every `SKILL.md` has the same shape,** so any model, weak or strong, stays on it: locked rules → steps with a checklist → a plan form in English and Arabic → "If this happens" → the craft → a check list → "Tools" → "Files".
+  - **Locked rules:** the approved plan can't change without the user, a better idea is one line and never an action, STOP ends the reply, and only the user approves.
+  - **STOP** stands before anything that costs money or goes public. A clear, free edit needs none. A simple job has one stop, a costly one two or three. Don't add a question about something the agent can choose: it goes in the plan, where the user corrects it.
+  - **Rules that must hold go in `SKILL.md`,** never only in a reference file. Weak models copy examples, so put [brackets] where the user's own product or scene belongs.
 - Link every reference file from its `SKILL.md`, or no agent will find it.
 - A helper script inside a skill is allowed for local work only: it has `--help`, uses no network, and is named in `SKILL.md`. No skill has one today.
 
