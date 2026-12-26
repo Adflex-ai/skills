@@ -90,6 +90,21 @@ def check_frontmatter() -> None:
             warnings.append(f"{rel(md)}: {lines} lines, aim for under 300")
 
 
+def check_shape() -> None:
+    """Every skill keeps the parts that hold an agent to the plan."""
+    for d in SKILL_DIRS:
+        text = read(d / "SKILL.md")
+        at = -1
+        for part in ("## Locked rules", "## Steps", "## If this happens", "## Tools", "## Files"):
+            found = text.find("\n" + part + "\n")
+            if found < 0:
+                err(d / "SKILL.md", f"has no '{part}' section")
+            elif found < at:
+                err(d / "SKILL.md", f"'{part}' is in the wrong place")
+            else:
+                at = found
+
+
 def check_manifests() -> None:
     market = json.loads(read(ROOT / ".claude-plugin/marketplace.json"))["plugins"][0]
     if market["version"] != VERSION:
@@ -212,7 +227,7 @@ def main() -> int:
         print(__doc__)
         return 0
     for check in (
-        check_frontmatter, check_manifests, check_lists, check_references,
+        check_frontmatter, check_shape, check_manifests, check_lists, check_references,
         check_names, check_guide, check_triggers, check_scripts,
     ):
         before = len(errors)
